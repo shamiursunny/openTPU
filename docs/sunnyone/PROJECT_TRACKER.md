@@ -3594,3 +3594,14 @@ See `docs/sunnyone/CONTINUATION_ADDENDUM_2026-11-29_FAST_TRACK_AUDIT.md` and the
 - MM synthesizable pre-dispatch guard remains OPEN. Complete full sequencer instantiation/target-variant census, raw-word test matrix, and isolated CI route before any sequencer/slice RTL patch.
 - Lint, formal/SVA, CDC/RDC, DFT, SRAM mapping, production interfaces, routed physical implementation and measured power/thermal/reliability remain open. PPA retry remains prohibited.
 - No RTL/test/workflow source changed and no new tests ran in this audit. Manufacturer handoff remains **NOT READY**; zero spend and no main writes.
+
+
+## 166. 2026-11-29 MM guard integration census
+
+- Added `docs/sunnyone/MM_PRE_DISPATCH_GUARD_INTEGRATION_CENSUS_2026-11-29.md` after source inspection at `c3f1f842432d98649acf0dd4c7063f8f7ba0423b`.
+- One direct `otpu_seq` integration point was found at `rtl/top/otpu_slice.sv:u_seq`; the slice is instantiated by `otpu_top`, `otpu_asic_top`, and `otpu_board` (single and generated multi-slice paths). This is a source-inspected integration census, not a claim of compiler-generated exhaustive AST proof.
+- `otpu_seq` receives WG/AW but not MCOLS, ACT_BLOCKS, ACT_ROWS, FIFO_DEPTH, KT or MXU_SPL; `otpu_mxu` receives the relevant geometry and KT/SPL. Guard parameter propagation must be added across the sequencer/slice integration and remain consistent across all wrappers.
+- DRAM aperture is not consistently exposed at the compute slice boundary: simulation top carries DRAM_WORDS, board top carries DRAM_LOG2, and ASIC compute top carries AW without a named aperture. Do not equate AW with physical DRAM_BYTES.
+- Existing FSUM raw-word RTL tests provide a pre-dispatch test pattern, but dedicated MM no-side-effect observability is still needed. A zero retired-instruction count alone is insufficient to prove no DRAM prefetch, scale read, TMEM write or ACT write.
+- No RTL, test, or workflow source changed. No new tests ran. Connected GitHub actions tools do not expose workflow dispatch; the isolated MM suite must be manually dispatched by an authorised GitHub actor at an exact SHA.
+- MM guard remains OPEN; manufacturer handoff remains NOT READY. See the census and updated continuation checkpoint for the required implementation sequence and CI containment controls.
