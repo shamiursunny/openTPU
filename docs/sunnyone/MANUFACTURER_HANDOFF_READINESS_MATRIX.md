@@ -562,3 +562,17 @@ The current status remains **NOT READY**. This update does not promote any relea
 - Zero spend remains in force. No hardware order or manufacturer representation of silicon/production readiness is authorised by this status update.
 
 See `docs/sunnyone/CONTINUATION_ADDENDUM_2026-11-29_FAST_TRACK_AUDIT.md` for exact workflow IDs, tested SHAs, counts, skips and CI dispatch limitation.
+
+
+## MM guard integration audit — 2026-11-29
+
+**Status: OPEN / BLOCKING.** The direct `otpu_seq` integration point has been source-inspected and recorded in `MM_PRE_DISPATCH_GUARD_INTEGRATION_CENSUS_2026-11-29.md`. The guard is not implemented.
+
+- One direct `otpu_seq` instance is integrated by `otpu_slice:u_seq`. The current sequencer parameter map lacks MCOLS, ACT_BLOCKS, ACT_ROWS, FIFO_DEPTH, KT and SPLMM, although the slice has these values and the MXU receives the geometry/capability values.
+- The upstream wrappers include simulation `otpu_top`, ASIC `otpu_asic_top`, and board `otpu_board` single/multi-slice paths. Parameter propagation must be consistent across all.
+- Exact DRAM aperture is not currently available at the slice/sequencer boundary in a common form. AW alone does not prove configured DRAM range compliance.
+- Existing FSUM raw-word tests provide a pattern for sequencer pre-dispatch rejection; dedicated MM assertions for no MXU start, no port-B/port-A request, no TMEM write and no ACT write are still required.
+- CI containment remains unresolved for actual test execution: the broad RTL and FSUM workflows trigger on sequencer/slice edits; this session's connected GitHub tools do not expose workflow dispatch. The new MM suite must be manually dispatched at a recorded exact SHA by an authorised actor.
+- No RTL/test/workflow source was changed during this audit. No new test result is claimed. Existing passed evidence is preserved but is not a substitute for this gate.
+
+Do not promote the readiness status until the raw-word MM matrix, widened synthesizable R-stage guard, no-side-effect proof, isolated CI evidence, and subsequent release regression are complete.
