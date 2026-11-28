@@ -548,3 +548,17 @@ The user-approved strategic direction is documented in `docs/sunnyone/SUNNYONE_X
 Before hardware readiness can be marked PASS, require exact-SHA RTL synthesis/resource headroom, supported clocks/memory mapping, endpoint/root-port role and PCIe lane/generation/connector proof, DMA/BAR/interrupt/reset/clock contracts, RISC-V driver/runtime evidence, tool licence availability, current board revision/supply and full Bangladesh landed-cost quotation. User willingness to consider a high-cost prototype does not authorise purchase without exact quote and explicit approval.
 
 FPGA prototype validation is board-specific and cannot close ASIC PDK, hard PHY, routed STA, DRC/LVS, IR/EM, silicon power/thermal, yield, reliability or production qualification gates. Those remain manufacturer-dependent. Low-cost production down-select follows measured prototype evidence and manufacturer quotations.
+
+
+## 2026-11-29 status revalidation
+
+The current status remains **NOT READY**. This update does not promote any release gate.
+
+- Latest live branch HEAD at revalidation: `cf7b11e959b4ea61993322d5d30bbe87a9085fbc`; protected project main baseline: `d84db55712aba0d40811d7762cb052f05d55b7e5`. Main was not modified.
+- Actions queue re-poll found no queued or in-progress runs. The latest preserved workload trace/correlation suite is 47 passed on exact source `3cc1ec1d0aaee797022cc355e68e8451a13c4e6b`; later commits to this audit HEAD were documentation-only.
+- The synthesizable MM malformed-command pre-dispatch guard remains an OPEN release blocker. The sequencer parameter propagation and full instantiation/target-variant census, raw-word negative/positive tests, and isolated exact-SHA validation route remain incomplete.
+- Lint warnings, formal/SVA, CDC/RDC, DFT, technology SRAM mapping, production host/PCIe/SerDes, DMA/IOMMU, DDR controller/PHY/training/ECC, routed physical signoff, and measured power/thermal/reliability remain open.
+- PPA remains blocked after the recorded resource-exhaustion failure; no retry was authorised. No zero-cost fabrication/sponsorship, package/test, sample custody or shipping commitment is confirmed.
+- Zero spend remains in force. No hardware order or manufacturer representation of silicon/production readiness is authorised by this status update.
+
+See `docs/sunnyone/CONTINUATION_ADDENDUM_2026-11-29_FAST_TRACK_AUDIT.md` for exact workflow IDs, tested SHAs, counts, skips and CI dispatch limitation.
