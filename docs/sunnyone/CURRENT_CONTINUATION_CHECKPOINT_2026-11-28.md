@@ -458,3 +458,12 @@ Read `docs/sunnyone/MM_PRE_DISPATCH_GUARD_INTEGRATION_CENSUS_2026-11-29.md`.
 - Next sequence: freeze parameter contract and DRAM aperture scope; write raw eight-word MM tests and no-side-effect assertions; add isolated manual MM workflow and dispatch it through an authorised actor at exact SHA; implement widened R-stage guard; run focused suite; then justified release regression.
 - The withdrawn `FIFO_DEPTH >= ACT_BLOCKS` rule remains prohibited. Dynamic KT ACT-memory content validation remains separate. Historical RTL groups 3.1/3.2/4 are not to be rerun solely for reassurance; cancelled run `45765362426` stays cancelled.
 - Manufacturer handoff remains **NOT READY**.
+
+
+### Latest resume pointer — 2026-11-29 MM integration audit
+
+- Latest verified branch HEAD before this checkpoint update: `e6208ce9d2d071ef149499ff125da9a9ee761892`; main remains `d84db55712aba0d40811d7762cb052f05d55b7e5`, 1,248 ahead / 0 behind.
+- New source-inspection record: `docs/sunnyone/MM_PRE_DISPATCH_GUARD_INTEGRATION_CENSUS_2026-11-29.md`.
+- Tracker section 166 and manufacturer readiness matrix now record the same blocker and source census.
+- Final audit re-poll: 0 queued, 0 in-progress runs. No tests were executed during this continuation because the connected GitHub integration has no workflow-dispatch action and source changes to the sequencer would trigger broad overlapping push workflows. No RTL/test/workflow source was changed.
+- Resume from the MM integration census, not by rerunning previously successful suites. The next actual code task is to freeze the explicit parameter interface and DRAM-aperture scope, then build the raw-word testbench and cycle-level no-side-effect assertions before the guard RTL patch.
