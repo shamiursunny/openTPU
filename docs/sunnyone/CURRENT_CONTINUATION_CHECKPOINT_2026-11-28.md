@@ -444,3 +444,17 @@ Read `docs/sunnyone/CONTINUATION_ADDENDUM_2026-11-29_FAST_TRACK_AUDIT.md` before
 - Manufacturer handoff remains **NOT READY**. The goal is a simulation-qualified design dossier; manufacturer-dependent physical implementation and silicon validation must remain separate.
 
 Resume sequence: (1) exhaustive `otpu_seq` instantiation and target-variant census; (2) finish raw-word MM positive/negative testbench and no-side-effect checks; (3) establish isolated exact-SHA CI; (4) implement the minimal widened-arithmetic R-stage guard; (5) run focused tests, then only the justified final release regressions; (6) close remaining lint/formal/CDC/DFT/memory/interface/software and handoff gates.
+
+
+## 2026-11-29 continuation — MM guard integration census completed
+
+Read `docs/sunnyone/MM_PRE_DISPATCH_GUARD_INTEGRATION_CENSUS_2026-11-29.md`.
+
+- Source audited at `c3f1f842432d98649acf0dd4c7063f8f7ba0423b`. One direct `otpu_seq` instance was found: `rtl/top/otpu_slice.sv:u_seq`. The slice is integrated by `otpu_top`, `otpu_asic_top`, and `otpu_board` (one fixed slice plus generated additional slices). `otpu_asic_chip_top` wraps `otpu_asic_top`.
+- `otpu_slice` has MCOLS, ACT_BLOCKS, ACT_ROWS, FIFO_DEPTH, WG, KT, MXU_SPL and AW, but the current `u_seq` passes only WG/AW from these MM-relevant parameters. The `u_mxu` instance receives MCOLS, ACT_ROWS, FIFO_DEPTH, WG, KT and SPL. The guard therefore requires an explicit sequencer parameter contract and upstream propagation.
+- `otpu_top` exposes DRAM_WORDS/AW; `otpu_board` exposes DRAM_LOG2/AW; the ASIC compute top exposes AW but no named exact aperture. DRAM aperture cannot be inferred from AW. Either intentionally scope v1 of the guard to command/ACT/target bounds with a separately documented address overflow check, or add a target-correct DRAM_BYTES parameter through all paths before claiming exact simulator range parity.
+- Existing `tests/test_rtl.py` FSUM helper provides a raw instruction pre-dispatch test pattern, but instruction count zero alone does not prove all memory/request side effects are absent. A dedicated MM test harness must observe no MXU start, no port-B weight prefetch, no port-A scale request, no TMEM write and no ACT write.
+- `sunnyone-rtl-subsystems.yml` broad `rtl/**` push trigger includes MX multiply/replay; `sunnyone-fsum-guard.yml` also triggers on sequencer/slice/test source. Both have workflow_dispatch YAML, but the connected tool still cannot dispatch. No RTL/test/workflow source changed and no new test ran.
+- Next sequence: freeze parameter contract and DRAM aperture scope; write raw eight-word MM tests and no-side-effect assertions; add isolated manual MM workflow and dispatch it through an authorised actor at exact SHA; implement widened R-stage guard; run focused suite; then justified release regression.
+- The withdrawn `FIFO_DEPTH >= ACT_BLOCKS` rule remains prohibited. Dynamic KT ACT-memory content validation remains separate. Historical RTL groups 3.1/3.2/4 are not to be rerun solely for reassurance; cancelled run `45765362426` stays cancelled.
+- Manufacturer handoff remains **NOT READY**.
