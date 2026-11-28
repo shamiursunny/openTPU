@@ -428,3 +428,19 @@ Latest continuation addendum: `docs/sunnyone/CONTINUATION_ADDENDUM_2026-11-28_21
 - Current latest documentation commits from this save: master plan `f96c275f830930ae494434887d0c0580347f64b6`; checkpoint/tracker/matrix updates were saved sequentially on the feature branch. Re-resolve live branch HEAD on the next continuation.
 - Main baseline remains `d84db55712aba0d40811d7762cb052f05d55b7e5` and is off-limits. Historical successful RTL groups 3.1/3.2/4 and cancelled run `45765362426` exclusions remain.
 - Engineering status is not upgraded: MM malformed-command guard, broader verification/formal/CDC, host-interface implementation, board fit, FPGA prototype and manufacturer handoff remain OPEN/PARTIAL as recorded in the readiness matrix.
+
+
+## 2026-11-29 fast-track continuation — workflow audit and resume state
+
+Read `docs/sunnyone/CONTINUATION_ADDENDUM_2026-11-29_FAST_TRACK_AUDIT.md` before further work.
+
+- Live branch HEAD at audit: `d315f69bc83875120037c15a88de020f5c204d55`; main remains `d84db55712aba0d40811d7762cb052f05d55b7e5`; compare 1,240 ahead / 0 behind. Main is strictly off-limits. Branch-protection metadata could not be read because the API returned 403.
+- Re-polled GitHub Actions: 0 queued, 0 in-progress, 0 waiting, 0 requested. The connected GitHub tool surface has no workflow-dispatch action. No new tests were run in this audit.
+- Latest workload trace/correlation run `46132183828`, exact source `3cc1ec1d0aaee797022cc355e68e8451a13c4e6b`: **47 passed**. The 56-commit interval from that source to live HEAD is documentation-only; no RTL, implementation, test or workflow file changed.
+- Other retained evidence includes W1/W2/W3 fixture run `46090474983` (37 passed); resource-event harness `46081103514` (34 passed); VPU/FSUM `46053471843` (31 + 11 selected passed); software-core run `46053311585` attempt 3 (15/15 jobs SUCCESS; WAITC 268 passed, 2 skipped); board-functional `46053311399` (198 passed, 8 skipped, 1 deselected); Qwen `46053311477` (6 real-checkpoint RTL + 8 tiny board-model cases passed); isolated STREAM software `46037445046` (46 passed). Exact SHAs and scope limits are in the 2026-11-29 addendum.
+- MM synthesizable pre-dispatch guard remains OPEN. The latest normative contract is `MM_PRE_DISPATCH_GUARD_NORMATIVE_CONTRACT_2026-11-28.md`. The reviewed slice passes WG to `u_seq` but not the required MCOLS/effective ACT_ROWS/ACT_BLOCKS/FIFO_DEPTH/KT/SPLMM parameters. Complete the repository-wide instantiation/variant census, raw-word tests and isolated CI route before modifying RTL.
+- Full-chip lint remains non-clean: 52 WIDTHEXPAND, 7 WIDTHTRUNC, 7 LATCH diagnostics and 3 UNOPTFLAT in the recorded run. Formal/SVA, CDC/RDC, DFT, SRAM technology mapping, production interfaces, routed physical signoff and power/thermal/reliability evidence remain open.
+- Do not add `FIFO_DEPTH >= ACT_BLOCKS`; the rule was explicitly withdrawn. Do not rerun cancelled run `45765362426`, and do not rerun historical RTL groups 3.1/3.2/4 solely for reassurance. Zero spend; no PPA retry or hardware purchase.
+- Manufacturer handoff remains **NOT READY**. The goal is a simulation-qualified design dossier; manufacturer-dependent physical implementation and silicon validation must remain separate.
+
+Resume sequence: (1) exhaustive `otpu_seq` instantiation and target-variant census; (2) finish raw-word MM positive/negative testbench and no-side-effect checks; (3) establish isolated exact-SHA CI; (4) implement the minimal widened-arithmetic R-stage guard; (5) run focused tests, then only the justified final release regressions; (6) close remaining lint/formal/CDC/DFT/memory/interface/software and handoff gates.
