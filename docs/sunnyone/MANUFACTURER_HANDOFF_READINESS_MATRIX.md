@@ -13,3 +13,15 @@
 - Zero spend. No PPA retry, hardware order, licence, fabrication, packaging or lab work without explicit approval.
 
 Manufacturer release gate cannot be promoted until the MM guard, isolated exact-SHA test evidence, lint/formal/CDC/DFT/memory mapping, production interface, physical implementation and silicon validation gates are closed with evidence.
+
+
+## 2026-11-29 live source audit
+
+**Status remains NOT READY.** See `CONTINUATION_ADDENDUM_2026-11-29_LIVE_SOURCE_AUDIT.md`.
+
+- Live branch before documentation update: `1561c866a6b102311b14aff32a939d3fbb336e3b`; main unchanged at `d84db55712aba0d40811d7762cb052f05d55b7e5`; compare 1,255 ahead / 0 behind.
+- Current sequencer source has no synthesizable MM pre-dispatch guard and lacks the resolved target geometry/capability parameters. The slice declares these sources, but parameter propagation and target-level GALL/SPLMM/SEQ_WC policy must be frozen first.
+- Exact DRAM aperture remains unresolved across simulation/board/ASIC boundaries; AW overflow alone is not aperture validation.
+- No implementation or test result is claimed. No RTL/test/workflow source changed and no tests were run.
+- Release blocker sequence: parameter/aperture contract; complete instantiation census; raw-word test and side-effect monitor; manual exact-SHA workflow plus authorised dispatch; synthesizable guard; focused tests and deliberately scoped final regression.
+- Preserve zero spend, no-main-write and historical test exclusions. No PPA retry. Manufacturer handoff remains NOT READY.
