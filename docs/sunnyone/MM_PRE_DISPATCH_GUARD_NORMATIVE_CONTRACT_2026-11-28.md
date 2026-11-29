@@ -65,7 +65,7 @@ Instruction is eight 32-bit words. For MM:
 3. GALL with WG>1 requires every MM grouped (`Rg != 1`).
 4. Grouped mode refuses RMAX/ASCALE unless GALL is enabled. With GALL they are permitted, but the independent `M <= MCOLS` check still applies.
 5. For grouped layout, `L = Rg/2` for 4-bit, else `L=Rg`; `P=L*D`. Require `sa % P == 0`, `rs % P == 0`, and for SPL `HLD % P == 0`.
-6. The target loader derives GALL from WG>1 and target policy; sequencer parameter should receive an explicit resolved `GALL` bit or use the equivalent documented invariant. Do not infer it from a guessed constant.
+6. The supported production target invariant is `GALL = (WG > 1)`: `opentpu/target.py` derives GALL from WG, and `otpu_mxu.sv` independently defines `GA = (WG > 1)`. The sequencer already receives WG, so derive grouped-all mode from WG; do not add a redundant GALL parameter. This applies to standard hardware target builds, not arbitrary simulator-only Config overrides.
 
 ### E. SPL mode
 
@@ -112,7 +112,7 @@ Implementation blocker: current `otpu_seq` receives AW but not the exact target 
 - The same slice's `u_mxu` receives MCOLS, ROWS=ACT_ROWS, DEPTH=FIFO_DEPTH, WG, KT and SPL=(MXU_SPL != 0).
 - Target `rtl_params()` includes MCOLS, ACT_ROWS, ACT_BLOCKS, FIFO_DEPTH and DRAM_LOG2; target validation requires SPLMM only with SEQ_WC and WG>1.
 - Before module interface edits, finish a repository-wide `otpu_seq` instantiation census and all slice/top variants. This review established the single `u_seq` in the inspected `otpu_slice`, not yet every simulation or alternate top instantiation.
-- Preferred minimal integration: add explicit sequencer parameters for MCOLS, ACT_ROWS, ACT_BLOCKS, FIFO_DEPTH, KT and SPLMM/GALL as needed; connect directly from `otpu_slice` parameters; derive feature booleans from resolved top parameters, never hardcode. Verify no independent sequencer instantiations require non-default compatibility.
+- Preferred minimal integration: add explicit sequencer parameters for MCOLS, ACT_ROWS, ACT_BLOCKS, FIFO_DEPTH, KT and SPLMM; derive GALL from the existing WG parameter; connect directly from `otpu_slice` parameters; derive feature booleans from resolved top parameters, never hardcode. Verify no independent sequencer instantiations require non-default compatibility.
 
 ## Raw-word test matrix required before RTL patch
 
