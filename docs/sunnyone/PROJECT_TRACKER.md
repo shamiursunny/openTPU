@@ -3617,3 +3617,15 @@ See `docs/sunnyone/CONTINUATION_ADDENDUM_2026-11-29_FAST_TRACK_AUDIT.md` and the
 - Connected GitHub tools do not expose workflow dispatch. The manual-only MM workflow must be dispatched by an authorised actor at an exact SHA before sequencer/slice RTL edits. Do not weaken broad CI.
 - Preserve prior successful exact-SHA evidence. Do not rerun historical RTL groups 3.1/3.2/4 solely for reassurance; do not restart cancelled run 45765362426. Zero spend; no PPA retry or hardware purchase.
 - Manufacturer handoff remains **NOT READY**. Outstanding gates include implementation and focused MM verification, lint/width/latch/UNOPTFLAT closure, formal/SVA, CDC/RDC, DFT, SRAM mapping, production PCIe/SerDes/DMA/IOMMU/DDR interfaces, board fit, routed physical signoff, measured power/thermal/reliability, and manufacturer-specific evidence.
+
+
+## 168. 2026-11-29 — live source and release-gate audit
+
+See `docs/sunnyone/CONTINUATION_ADDENDUM_2026-11-29_LIVE_SOURCE_AUDIT.md`.
+
+- Live feature HEAD before this documentation update: `1561c866a6b102311b14aff32a939d3fbb336e3b`; parent `203c0249a2acd190782ce9a5c8cf2b77b9265e6b`. Main independently resolved to `d84db55712aba0d40811d7762cb052f05d55b7e5`; compare 1,255 ahead / 0 behind.
+- Branch-scoped Actions status queries returned 0 in-progress and 0 queued; no run dispatched.
+- Rechecked current source blobs: sequencer `c8fbaf00f278edd883059cd9d1e4571780b7dd5e`, slice `92d0006245c8fd6878ead9e4f55cf676aee09b35`, simulation top `bb41c9e69e2d15efddfc63b30c2d33cedca02499`, ASIC top `e7bafc437fa4a5a73c18ffbee8ae7aa0d764f480`. Current sequencer has no MM guard and lacks required MM geometry/capability parameter declarations; slice has the geometry/capability sources. DRAM aperture propagation remains unresolved.
+- No RTL/test/workflow source changed and no tests ran. No new passing result is claimed.
+- Next gate: freeze the target parameter/aperture contract; finish the all-variant instantiation census; implement raw-word tests and cycle-level no-side-effect observability; add/review a manual-only exact-SHA workflow and obtain authorised dispatch; then implement the widened synthesizable R-stage guard.
+- Do not weaken broad CI or rerun successful groups 3.1/3.2/4 for reassurance; do not restart cancelled run 45765362426. Zero spend; no PPA retry or hardware purchase. Manufacturer handoff remains NOT READY.
