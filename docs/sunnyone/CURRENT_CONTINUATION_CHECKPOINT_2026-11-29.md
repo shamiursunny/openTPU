@@ -1,10 +1,11 @@
 # SUNNYONE X — Current Continuation Checkpoint
-Last updated: 2026-11-29 23:32 Asia/Dhaka
+Last updated: 2026-11-30 (live-state override appended below)
 
 ## Resume instruction
 
 When the user says **“Continue and complete the remaining tasks”**, read this file first, then:
-1. `docs/sunnyone/CONTINUATION_ADDENDUM_2026-11-29_2332_LIVE_STATE.md`
+1. `docs/sunnyone/CONTINUATION_ADDENDUM_2026-11-30_LIVE_AUDIT.md`
+2. `docs/sunnyone/CONTINUATION_ADDENDUM_2026-11-29_2332_LIVE_STATE.md`
 2. `docs/sunnyone/MM_PRE_DISPATCH_GUARD_NORMATIVE_CONTRACT_2026-11-28.md`
 3. `docs/sunnyone/MM_PRE_DISPATCH_GUARD_PARAMETER_FREEZE_REVIEW_2026-11-29.md`
 4. `docs/sunnyone/MM_PRE_DISPATCH_GUARD_RAW_WORD_TEST_MATRIX_2026-11-29.md`
@@ -93,3 +94,21 @@ Manufacturer handoff: **NOT READY**. Current evidence supports substantial softw
 - `SUNNYONE_AI-X_PROJECT_RESUME.md`, latest continuation pointer
 
 No RTL, test source or workflow implementation changed and no tests ran in this continuation. This checkpoint is a continuity record, not a verification pass.
+
+
+---
+
+## 2026-11-30 authoritative live-state override
+
+This section supersedes older HEAD, ahead-count and Actions timestamps above.
+
+- Latest feature HEAD after the audit documentation commit: `45abd7b4c84a161ffdd967fa1ccd90e10fa6b704`.
+- Main remains `d84db55712aba0d40811d7762cb052f05d55b7e5`; live compare is 1,291 ahead / 0 behind.
+- Branch-scoped Actions collection: 939 historical runs; 0 queued and 0 in progress. Latest recorded success remains run `46132183828`, 47 passed at exact source `3cc1ec1d0aaee797022cc355e68e8451a13c4e6b`.
+- The live audit is recorded in `docs/sunnyone/CONTINUATION_ADDENDUM_2026-11-30_LIVE_AUDIT.md`.
+- No RTL, test or workflow implementation changed; no tests ran; no new pass is claimed. The GitHub connector does not expose workflow dispatch. An authorised actor must dispatch the exact-SHA baseline.
+- The MM guard and its raw-word test/monitor/workflow gates remain OPEN. Exact DRAM aperture remains deferred; AW overflow is not a substitute.
+- Main remains absolutely off-limits. Preserve historical successful test evidence and exclusions. No PPA retry or spend.
+- Manufacturer handoff remains **NOT READY**.
+
+Resume from the 2026-11-30 live audit, not the stale feature HEAD values in the earlier checkpoint body.
