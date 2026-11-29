@@ -910,3 +910,15 @@ See `docs/sunnyone/CONTINUATION_ADDENDUM_2026-11-29_MM_GUARD_EXECUTION_GATE.md`.
 - Safe gate order: complete all-wrapper parameter/aperture contract; implement raw-word tests and no-side-effect observability; add manual-only exact-SHA workflow; obtain authorised baseline dispatch; then implement the widened R-stage guard and focused regression.
 - This update and its addendum are documentation-only. No RTL, test or workflow implementation changed; no tests ran; no new pass is claimed.
 - Preserve zero-spend, no-main-write, no duplicate historical groups 3.1/3.2/4, and cancelled run 45765362426 exclusions. Manufacturer handoff remains **NOT READY**.
+
+
+## 2026-11-29 — live MM guard wrapper census
+
+See `docs/sunnyone/MM_PRE_DISPATCH_GUARD_LIVE_INTEGRATION_CENSUS_2026-11-29.md`.
+
+- `otpu_slice` already owns all four geometry/FIFO inputs and the target controls WG, KT, MXU_SPL, SEQ_WC. The missing plumbing is slice-to-sequencer, then top-level simulation/board/ASIC parameter propagation only if a new aperture contract is eventually approved.
+- Confirmed slice routes: behavioural `otpu_top`; FPGA `otpu_board` in both single and multi-slice configurations; ASIC `otpu_asic_top` via `otpu_asic_chip_top`.
+- Phase-1 candidate inputs: MCOLS, ACT_ROWS, ACT_BLOCKS, FIFO_DEPTH, KT, and derived SPLMM_EN=(MXU_SPL!=0)&&SEQ_WC&&(WG>1); GALL remains WG>1.
+- Exact DRAM aperture remains explicitly deferred: simulation DRAM_WORDS, board DRAM_LOG2 and ASIC physical address-map are not one common current sequencer parameter. AW wrap/overflow is not exact aperture validation.
+- Side-effect verification requires accepted-handshake counters/traces. Current rtlsim summary exposes error and instruction count, which alone cannot prove absence of MXU/DRAM/TMEM/ACT side effects.
+- This was a source/documentation audit only. No RTL/test/workflow changes and no tests executed. Next: parameter plumbing, test-only monitors, raw-word tests, manual exact-SHA workflow, authorised baseline, then guard implementation. No-main-write, no duplicate historical test runs, zero spend. Manufacturer handoff NOT READY.
