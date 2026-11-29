@@ -25,3 +25,8 @@ No RTL/tests/workflow source changed and no tests ran in this continuation. Pres
 ## 2026-11-29 follow-on — MM parameter freeze review
 
 Read `docs/sunnyone/MM_PRE_DISPATCH_GUARD_PARAMETER_FREEZE_REVIEW_2026-11-29.md` after the live-source audit. It resolves GALL=WG>1 for production targets, confirms mode-specific FIFO residency from MXU assertions, and records two important simulator/RTL parity gaps (PAIR+W8 and WG=1 RMAX/ASCALE column bounds). The next implementation gate remains raw-word tests plus cycle-level no-side-effect monitors, followed by manual exact-SHA workflow execution and then the synthesizable R-stage guard. Exact DRAM aperture propagation is still unresolved. No RTL/tests/workflow changed and no tests ran in this continuation; manufacturer handoff remains NOT READY.
+
+
+## 2026-11-29 GALL contract reconciliation
+
+The normative MM guard contract, raw-word test matrix and integration census were reconciled against the source-backed parameter freeze review. For supported production hardware targets, GALL is derived as `WG > 1` by `opentpu/target.py` and `otpu_mxu.sv`; the sequencer already receives WG, so no separate GALL parameter is required. Removed the unsupported idea of a separate PAIR target capability. SPLMM remains a distinct target capability requiring the target's `SEQ_WC && WG > 1` prerequisites. No RTL, test source or workflow was changed; no tests were executed. The guard implementation remains blocked pending raw-word tests, cycle-level side-effect observability, a manual exact-SHA workflow and the authorised baseline run. Exact DRAM aperture remains unresolved and is not covered by AW overflow alone. Protected `main` remains untouched; no historical RTL groups or PPA were rerun.
