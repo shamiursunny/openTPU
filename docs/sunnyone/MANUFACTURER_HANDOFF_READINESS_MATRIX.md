@@ -31,3 +31,7 @@ Manufacturer release gate cannot be promoted until the MM guard, isolated exact-
 See `MM_PRE_DISPATCH_GUARD_PARAMETER_FREEZE_REVIEW_2026-11-29.md`.
 
 Source-verified: GALL=WG>1 for supported hardware targets; FIFO replay conditions are mode-specific; the RTL MXU's simulation assertions do not cover PAIR+W8 or WG=1 RMAX/ASCALE M>MCOLS, both of which the ISA simulator rejects. The sequencer guard must cover these before dispatch. SPLMM requires SEQ_WC and WG>1. Exact DRAM aperture propagation remains unresolved. No RTL or test result is claimed. Manufacturer handoff remains **NOT READY**.
+
+## 2026-11-29 GALL contract reconciliation
+
+The normative MM guard contract, raw-word test matrix and integration census were reconciled against the source-backed parameter freeze review. For supported production hardware targets, GALL is derived as `WG > 1` by `opentpu/target.py` and `otpu_mxu.sv`; the sequencer already receives WG, so no separate GALL parameter is required. Removed the unsupported idea of a separate PAIR target capability. SPLMM remains a distinct target capability requiring the target's `SEQ_WC && WG > 1` prerequisites. No RTL, test source or workflow was changed; no tests were executed. The guard implementation remains blocked pending raw-word tests, cycle-level side-effect observability, a manual exact-SHA workflow and the authorised baseline run. Exact DRAM aperture remains unresolved and is not covered by AW overflow alone. Protected `main` remains untouched; no historical RTL groups or PPA were rerun.
