@@ -55,7 +55,7 @@ Each row below is a separate one-fault-at-a-time case. Parameterised loops may i
 - Reject PAIR with odd k0.
 - Reject PAIR with W8/int8.
 - Reject PAIR in grouped mode.
-- Reject PAIR when the target does not enable the relevant capability.
+- Do not invent a separate PAIR target capability: PAIR legality is determined by format, even k0, non-grouped mode and the `2*M <= MCOLS` bound.
 - Reject RSC with NVFP4.
 - Reject ASCALE when UNIT is absent; reject ASCALE when ACC is absent. Keep these as separate cases.
 
@@ -68,7 +68,7 @@ Each row below is a separate one-fault-at-a-time case. Parameterised loops may i
 - Reject grouped RMAX/ASCALE when GALL is disabled; positive control when GALL is explicitly enabled and M<=MCOLS.
 - For grouped int8 and packed-4, separately reject sa%P!=0 and effective-rs%P!=0.
 - For grouped SPL, separately reject HLD%P!=0.
-- GALL must be a resolved target capability. Do not silently equate GALL with WG>1 unless the top-level target contract explicitly establishes that invariant.
+- For supported production hardware targets, GALL is derived as `WG > 1` by both `opentpu/target.py` and `otpu_mxu.sv`; test WG=1 and WG>1 directly and do not add a redundant GALL parameter.
 
 ### D. SPL mode
 - Positive SPL KB=2 and KB=3 on an SPLMM + SEQ_WC + WG>1 target with all other prerequisites met.
