@@ -3656,3 +3656,15 @@ See `docs/sunnyone/CONTINUATION_ADDENDUM_2026-11-29_MM_GUARD_EXECUTION_GATE.md`.
 - No RTL/test/workflow implementation changed and no tests ran. The update is documentation-only; no new verification result.
 - Next gate: freeze wrapper parameter/aperture path, implement tests/monitors, add a manual-only exact-SHA workflow, obtain authorised baseline execution, then implement and focus-test the guard.
 - Preserve no-main-write, zero-spend, no PPA retry and historical test exclusions. Manufacturer handoff remains **NOT READY**.
+
+
+## 171. 2026-11-29 — live wrapper/parameter integration census
+
+See `docs/sunnyone/MM_PRE_DISPATCH_GUARD_LIVE_INTEGRATION_CENSUS_2026-11-29.md`.
+
+- Verified common path: `otpu_slice` already owns MCOLS, ACT_ROWS, ACT_BLOCKS, FIFO_DEPTH, WG, KT, MXU_SPL and SEQ_WC; its sole `u_seq` instance currently receives WG, WAITC and AW but not MM geometry/capability inputs.
+- Verified production-facing wrappers: simulation `otpu_top`, FPGA `otpu_board` (both S=1 and generated S>1 slice paths), ASIC `otpu_asic_top`, and chip wrapper `otpu_asic_chip_top`. Geometry/FIFO are already wired into slice; sequencer handoff is the missing common step.
+- Phase-1 proposal: pass MCOLS/ACT_ROWS/ACT_BLOCKS/FIFO_DEPTH/KT and derive SPLMM_EN=(MXU_SPL!=0)&&SEQ_WC&&(WG>1); GALL remains derived from WG>1.
+- Exact DRAM aperture is not common across simulation, board and ASIC: DRAM_WORDS, DRAM_LOG2 and physical address-map semantics are distinct. Defer exact exclusive-end checks until a common byte-aperture contract is propagated; do not mistake AW overflow for aperture compliance.
+- Current rtlsim result has error/instruction counts but no structured accepted-handshake side-effect trace. Add test-only counters at sequencer MXU start/release, MXU port A/B accepted requests, TMEM writes and ACT writes; instruction count alone is insufficient.
+- No RTL/tests/workflow changed and no tests ran. No new pass claimed. Protected main, historical rerun exclusions and zero-spend rules remain in force. Manufacturer handoff NOT READY.
