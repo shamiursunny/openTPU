@@ -58,3 +58,15 @@ The common slice already has the required geometry/FIFO/target parameter sources
 ## 2026-11-29 — MM testbench monitor scope correction
 
 See `MM_PRE_DISPATCH_GUARD_TESTBENCH_OBSERVABILITY_AUDIT_2026-11-29.md`. The audit found that the earlier side-effect monitor plan omitted grouped port W, a distinct weight-prefetch path for WG>1. The corrected monitor contract includes A/B/W accepted handshakes and W returned beats, sequencer start/release, MXU TMEM writes after grant masking, and ACT data/scale writes. The testbench currently has no structured MM side-effect output/parser. No RTL, tests or workflows changed and no tests ran. Manufacturer handoff remains **NOT READY**.
+
+
+## 2026-11-30 live continuation audit
+
+**Manufacturer handoff remains NOT READY.** See `CONTINUATION_ADDENDUM_2026-11-30_LIVE_AUDIT.md` and the refreshed continuation checkpoint.
+
+- Live feature HEAD before the documentation update: `45abd7b4c84a161ffdd967fa1ccd90e10fa6b704`; protected/off-limits main baseline: `d84db55712aba0d40811d7762cb052f05d55b7e5`; compare 1,291 ahead / 0 behind.
+- Actions poll: 939 branch-associated historical runs, 0 queued and 0 in progress. No new test run was dispatched.
+- The MM guard, raw-word test module, accepted-handshake side-effect monitor/parser and manual exact-SHA workflow remain unimplemented. No test result or RTL change is claimed.
+- The next required gate is test/monitor implementation and review, manual-only exact-SHA workflow, authorised pre-guard baseline execution, then the synthesizable guard and focused verification.
+- Exact DRAM byte-aperture validation remains deferred until a correct common parameter path exists across simulation, FPGA board and ASIC wrappers.
+- Main remains absolutely off-limits. No historical duplicate RTL reruns, PPA retry, purchase, licence or other spend.
