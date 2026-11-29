@@ -12,3 +12,12 @@ At the start of the latest refresh, live feature HEAD was `a48545b414016d598e249
 The MM raw-eight-word test matrix and CI contract are now documented, but not implemented or executed. The synthesizable MM pre-dispatch guard remains OPEN. Freeze GALL/SPLMM/SEQ_WC and DRAM aperture parameters, implement cycle-level no-side-effect test observability, add the manual-only exact-SHA workflow, and obtain authorised dispatch before modifying sequencer/slice RTL. AW overflow must not be represented as configured DRAM aperture validation. Preserve historical successful test evidence and do not rerun groups 3.1/3.2/4 for reassurance or restart cancelled run 45765362426.
 
 Zero spend remains mandatory. Manufacturer handoff remains NOT READY. Use the trigger phrase “Continue and complete the remaining tasks”; first read the two new records above and re-resolve live GitHub refs.
+
+
+## 2026-11-29 latest continuation pointer — live MM source audit
+
+Read `docs/sunnyone/CONTINUATION_ADDENDUM_2026-11-29_LIVE_SOURCE_AUDIT.md` first, then the raw-word matrix and normative MM guard contract.
+
+The latest audited feature HEAD before documentation updates was `1561c866a6b102311b14aff32a939d3fbb336e3b`; main remains `d84db55712aba0d40811d7762cb052f05d55b7e5` and off-limits. Current sequencer source still has no MM pre-dispatch guard and lacks required geometry/capability parameters. The MM guard is the next critical gate; freeze target parameters/aperture, complete instantiation census, implement raw-word tests and cycle-level no-side-effect monitoring, prepare the manual exact-SHA workflow, obtain authorised dispatch, then implement and verify the synthesizable guard.
+
+No RTL/tests/workflow source changed and no tests ran in this continuation. Preserve prior test evidence, zero-spend rule, cancelled run 45765362426 and the no-duplicate successful RTL group rules. Manufacturer handoff remains NOT READY.
