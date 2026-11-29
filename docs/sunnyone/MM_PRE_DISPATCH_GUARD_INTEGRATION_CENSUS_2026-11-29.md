@@ -41,7 +41,7 @@ Implication: the sequencer currently has enough information to identify WG mode 
 ## 4. Resolved capability rules
 
 - `WG` is already passed to `otpu_seq`.
-- GALL is the all-grouped mode when WG>1, per the ISA simulator and MXU architecture documentation. A guard may use a derived, explicitly documented `GALL = (WG > 1)` invariant only after the RTL target policy is confirmed at each supported top.
+- GALL is the all-grouped mode when WG>1. The later parameter-freeze review confirms the production invariant in both `opentpu/target.py` (`GALL` defaults to `WG > 1`) and `otpu_mxu.sv` (`GA = WG > 1`). The sequencer already receives WG, so derive GALL from WG; no separate GALL input is required for supported hardware target builds.
 - `KT` and `MXU_SPL` are already resolved parameters at slice level and are passed to `u_mxu`, but not `u_seq`.
 - `SPLMM` requires the target's documented `SEQ_WC && WG > 1` prerequisites. Do not infer SPLMM from the presence of an MXU SPL datapath alone.
 - `MM_HLD` is 20 bits per `opentpu/isa.py`; the simulator computes the split HLD by extracting the 11-bit KiB field at `w7[30:20]` and shifting it by 10. Confirm all package constants and arithmetic widths at the implementation point.
