@@ -25,3 +25,9 @@ Manufacturer release gate cannot be promoted until the MM guard, isolated exact-
 - No implementation or test result is claimed. No RTL/test/workflow source changed and no tests were run.
 - Release blocker sequence: parameter/aperture contract; complete instantiation census; raw-word test and side-effect monitor; manual exact-SHA workflow plus authorised dispatch; synthesizable guard; focused tests and deliberately scoped final regression.
 - Preserve zero spend, no-main-write and historical test exclusions. No PPA retry. Manufacturer handoff remains NOT READY.
+
+## 2026-11-29 — MM parameter/RTL parity review
+
+See `MM_PRE_DISPATCH_GUARD_PARAMETER_FREEZE_REVIEW_2026-11-29.md`.
+
+Source-verified: GALL=WG>1 for supported hardware targets; FIFO replay conditions are mode-specific; the RTL MXU's simulation assertions do not cover PAIR+W8 or WG=1 RMAX/ASCALE M>MCOLS, both of which the ISA simulator rejects. The sequencer guard must cover these before dispatch. SPLMM requires SEQ_WC and WG>1. Exact DRAM aperture propagation remains unresolved. No RTL or test result is claimed. Manufacturer handoff remains **NOT READY**.
