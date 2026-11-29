@@ -112,3 +112,8 @@ This section supersedes older HEAD, ahead-count and Actions timestamps above.
 - Manufacturer handoff remains **NOT READY**.
 
 Resume from the 2026-11-30 live audit, not the stale feature HEAD values in the earlier checkpoint body. The final checkpoint refresh itself is a documentation-only commit; re-resolve the branch ref on the next continuation.
+
+
+## 2026-11-30 — evidence-based progress ledger pointer
+
+Read `docs/sunnyone/ENGINEERING_PROGRESS_LEDGER_2026-11-30.md` as the authoritative anti-loop task register. It records the seven ordered MM release tasks, stable IDs, completion evidence, current execution blockers and next-chat resume contract. At this reconciliation, MM sequence progress remains 0/7 (0%); this is not an overall project percentage. No RTL/test/workflow source was changed and no tests were run. Do not repeat audits unless a relevant source blob changes; do not count documentation as engineering completion.
