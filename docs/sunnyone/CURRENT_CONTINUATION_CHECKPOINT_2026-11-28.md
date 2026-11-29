@@ -15,3 +15,15 @@ Read these two new records before the next engineering change:
 - Manufacturer handoff remains **NOT READY**.
 
 Next sequence: freeze target parameters and aperture scope; implement raw-word tests plus cycle-level no-side-effect monitoring; add and manually dispatch the isolated exact-SHA workflow through an authorised actor; then implement the widened synthesizable R-stage guard. Follow with focused tests and a deliberately scoped final regression.
+
+
+## 2026-11-29 live-source audit continuation
+
+Latest source/workflow audit: `docs/sunnyone/CONTINUATION_ADDENDUM_2026-11-29_LIVE_SOURCE_AUDIT.md`.
+
+- Feature branch HEAD before the documentation save: `1561c866a6b102311b14aff32a939d3fbb336e3b`; main: `d84db55712aba0d40811d7762cb052f05d55b7e5`; compare 1,255 ahead / 0 behind.
+- Branch-scoped Actions queries: 0 in-progress, 0 queued. No workflow dispatched.
+- Current sequencer blob `c8fbaf00f278edd883059cd9d1e4571780b7dd5e` has no MM pre-dispatch guard and its parameter header lacks the required MM geometry/capability parameters, including KT/SPLMM. Slice blob `92d0006245c8fd6878ead9e4f55cf676aee09b35` has the relevant geometry/capability sources. Exact DRAM aperture is still not uniformly propagated.
+- No RTL, test or workflow source changed; no tests were run. Do not call this a verification pass.
+- MM guard remains the critical next implementation gate. Freeze target parameters/aperture, finish instantiation census, implement raw-word tests plus cycle-level no-side-effect monitoring, establish the manual exact-SHA workflow and authorised dispatch, then implement the synthesizable R-stage guard.
+- Main remains off-limits; zero spend; preserve historical successful tests and cancelled run 45765362426; manufacturer handoff remains NOT READY.
