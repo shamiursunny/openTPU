@@ -53,3 +53,8 @@ The normative MM guard contract, raw-word test matrix and integration census wer
 See `MM_PRE_DISPATCH_GUARD_LIVE_INTEGRATION_CENSUS_2026-11-29.md`.
 
 The common slice already has the required geometry/FIFO/target parameter sources; its sequencer instantiation is the missing geometry/capability handoff. Production paths are simulation top, FPGA board (single and multi-slice), and ASIC top/chip wrapper. Exact DRAM byte aperture is not common across these paths and remains deferred until a unified contract is propagated. No-side-effect proof needs accepted-handshake instrumentation; instruction counts alone are insufficient. No RTL or test pass is claimed. Manufacturer readiness remains **NOT READY**.
+
+
+## 2026-11-29 — MM testbench monitor scope correction
+
+See `MM_PRE_DISPATCH_GUARD_TESTBENCH_OBSERVABILITY_AUDIT_2026-11-29.md`. The audit found that the earlier side-effect monitor plan omitted grouped port W, a distinct weight-prefetch path for WG>1. The corrected monitor contract includes A/B/W accepted handshakes and W returned beats, sequencer start/release, MXU TMEM writes after grant masking, and ACT data/scale writes. The testbench currently has no structured MM side-effect output/parser. No RTL, tests or workflows changed and no tests ran. Manufacturer handoff remains **NOT READY**.
