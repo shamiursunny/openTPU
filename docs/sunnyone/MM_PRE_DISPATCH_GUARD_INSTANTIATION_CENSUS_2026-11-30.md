@@ -12,7 +12,7 @@ Source blob SHAs:
 - `rtl/seq/otpu_seq.sv`: `c8fbaf00f278edd883059cd9d1e4571780b7dd5e`
 - `rtl/top/otpu_slice.sv`: `92d0006245c8fd6878ead9e4f55cf676aee09b35`
 - `rtl/top/otpu_top.sv`: `bb41c9e69e2d15efddfc63b30c2d33cedca02499`
-- `sim/verilator/tb_top.sv`: `b1f3b89e8f9c3e9e6f9d7a6a6e8f4f4f8c7f6d8a` (recheck this recorded value against GitHub before relying on it; fetch response should be treated as authoritative)
+- `sim/verilator/tb_top.sv`: `2b0e1dbeac815a9fe9806a6173c555fa9884a0e3`
 - `rtl/exp/seq_vpu/abl/otpu_seq.sv`: `9378afa527a5a70e891cb0ad675c42efb1103c19`
 
 ### Production/active module
