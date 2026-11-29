@@ -1,0 +1,59 @@
+# SUNNYONE X — live continuation audit (2026-11-30)
+
+Repository: `shamiursunny/openTPU`
+Working branch: `sunnyone/commercial-profitability-architecture-2026-11-23`
+Live feature HEAD before this documentation-only update: `c1ffbedb03d1bae2fc231037befc6c24ee9863ed`
+Protected/off-limits main baseline: `d84db55712aba0d40811d7762cb052f05d55b7e5`
+Live comparison: 1,290 commits ahead / 0 behind.
+Manufacturer handoff: **NOT READY**.
+
+## 1. Live repository and Actions recheck
+
+- The branch commit listing resolves the feature HEAD to `c1ffbedb03d1bae2fc231037befc6c24ee9863ed`.
+- The compare endpoint resolves main to `d84db55712aba0d40811d7762cb052f05d55b7e5`, with 1,290 ahead and 0 behind.
+- Branch-scoped Actions queries returned 0 in-progress and 0 queued runs.
+- Latest recorded successful workload trace/correlation run remains `46132183828`, at exact tested source `3cc1ec1d0aaee797022cc355e68e8451a13c4e6b`, 47 passed. It is historical evidence, not a test of the current documentation HEAD and not hardware performance qualification.
+- No workflow was dispatched. The connected GitHub tool surface supports inspection and reruns but does not expose workflow dispatch. An authorised GitHub actor must perform the manual exact-SHA baseline dispatch.
+- No failed/cancelled run was retried; cancelled run `45765362426` remains excluded.
+
+## 2. Current source state revalidated
+
+At the live feature ref, the fetched source blobs remain:
+- `rtl/seq/otpu_seq.sv`: `c8fbaf00f278edd883059cd9d1e4571780b7dd5e`
+- `rtl/top/otpu_slice.sv`: `92d0006245c8fd6878ead9e4f55cf676aee09b35`
+- `sim/verilator/tb_top.sv`: `2b0e1dbeac815a9fe9806a6173c555fa9884a0e3`
+- `opentpu/rtlsim.py`: `08795e7d6004ee44b560b50badb140f4c8408a19`
+- `opentpu/target.py`: reviewed against the source-backed parameter freeze review.
+
+The synthesizable MM pre-dispatch guard, raw-word MM test module, cycle-level structured side-effect monitor/parser, and dedicated manual exact-SHA workflow remain unimplemented. No tests were run in this continuation.
+
+## 3. Parameter and verification contract retained
+
+- For supported production hardware targets, GALL is derived as `WG > 1`; do not add a redundant GALL parameter.
+- SPLMM admission capability is `(MXU_SPL != 0) && SEQ_WC && (WG > 1)`; verify the exact slice-to-sequencer WAITC mapping when implementing.
+- FIFO admission is command/mode-specific: natural replay only when `M > MCOLS`; grouped replay only for the documented grouped mode with `M > 1`. Do not add universal `FIFO_DEPTH >= ACT_BLOCKS`.
+- PAIR is not a separate target capability. Reject PAIR+W8, odd k0, grouped PAIR, and column overflow as separate raw-word cases.
+- Explicit simulator/RTL parity gaps include PAIR+W8 and WG=1 RMAX/ASCALE when `M > MCOLS`.
+- The no-side-effect monitor must count MXU start/release; accepted port-A and port-B requests; grouped port-W accepted requests and returned beats; MXU TMEM write lanes after grant masking; ACT data/scale writes; and sentinel non-execution.
+- Exact DRAM byte-aperture checking remains deferred. AW overflow is not equivalent to a configured DRAM_BYTES/DRAM_LOG2 exclusive-end check across simulation, board and ASIC wrappers.
+
+## 4. Safe next execution gate
+
+1. Implement the raw eight-word MM tests and simulation-only side-effect monitor/parser without changing synthesizable datapath behaviour.
+2. Independently review test attribution, handshake semantics, reset/counter clearing, sentinel state effect and positive-control equivalence against the ISA simulator.
+3. Add a `workflow_dispatch`-only exact-SHA workflow with pinned tools, read-only permissions, SHA assertion and always-uploaded logs/traces.
+4. Obtain an authorised actor's pre-guard baseline run at the exact SHA. Confirm expected failures without monitor false positives.
+5. Only then implement the smallest synthesizable widened-arithmetic R-stage guard.
+6. Run the focused MM suite first; plan broader regression separately after reviewing changed-source trigger fan-out and preserved historical evidence.
+
+Do not edit `otpu_seq.sv` or `otpu_slice.sv` with production guard logic before this gate. Do not weaken broad CI to avoid triggers.
+
+## 5. Constraints and release status
+
+- Main is absolutely off-limits. The user's no-main-write instruction applies regardless of GitHub protection metadata.
+- Preserve successful historical exact-SHA evidence; do not rerun RTL groups 3.1, 3.2 or 4 solely for reassurance.
+- No PPA retry, paid compute, hardware purchase, IP licence, fabrication, packaging or lab spend without explicit approval.
+- Track A full AI-X product remains distinct from optional Track B demonstrator.
+- Outstanding release gates include MM guard, lint/width/latch/UNOPTFLAT closure, formal/SVA, CDC/RDC, DFT, SRAM mapping, production PCIe/SerDes/DMA/IOMMU/DDR contracts, FPGA fit, routed physical signoff, measured power/thermal/reliability, and manufacturer-specific dossier.
+- No RTL, test or workflow implementation changed; no test result was generated by this audit.
+- Manufacturer handoff remains **NOT READY**. No sponsor, fabrication, packaging, silicon sample, manufacturer acceptance or free prototype arrangement is confirmed.
