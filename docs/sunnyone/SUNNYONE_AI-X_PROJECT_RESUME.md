@@ -41,3 +41,8 @@ Live feature HEAD at the start of that update: `a4319eb34f29e427a8f648cf10047679
 The MM guard is still absent. GALL=WG>1, SPLMM requires SEQ_WC && WG>1, FIFO checks are mode-specific, and exact DRAM byte-aperture validation is deferred pending common wrapper propagation. Raw-word tests, simulation-only accepted-side-effect monitor/parser, manual exact-SHA workflow and authorised baseline run remain prerequisites before production sequencer/slice guard edits. No RTL/test/workflow code or test result is claimed by the state refresh. Preserve exact-SHA historical evidence and all rerun/spend exclusions. Manufacturer handoff remains NOT READY.
 
 Use the trigger phrase “Continue and complete the remaining tasks”; first re-resolve the live feature/main refs and Actions status.
+
+
+## Primary continuation checkpoint — 2026-11-29
+
+The authoritative resume file is now `docs/sunnyone/CURRENT_CONTINUATION_CHECKPOINT_2026-11-29.md`. Read it first on every new chat, then follow its ordered MM guard references and re-resolve live GitHub refs before acting. The detailed live-state addendum is `docs/sunnyone/CONTINUATION_ADDENDUM_2026-11-29_2332_LIVE_STATE.md`. Resume trigger remains “Continue and complete the remaining tasks”.
