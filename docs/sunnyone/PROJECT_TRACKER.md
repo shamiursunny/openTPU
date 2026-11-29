@@ -3668,3 +3668,8 @@ See `docs/sunnyone/MM_PRE_DISPATCH_GUARD_LIVE_INTEGRATION_CENSUS_2026-11-29.md`.
 - Exact DRAM aperture is not common across simulation, board and ASIC: DRAM_WORDS, DRAM_LOG2 and physical address-map semantics are distinct. Defer exact exclusive-end checks until a common byte-aperture contract is propagated; do not mistake AW overflow for aperture compliance.
 - Current rtlsim result has error/instruction counts but no structured accepted-handshake side-effect trace. Add test-only counters at sequencer MXU start/release, MXU port A/B accepted requests, TMEM writes and ACT writes; instruction count alone is insufficient.
 - No RTL/tests/workflow changed and no tests ran. No new pass claimed. Protected main, historical rerun exclusions and zero-spend rules remain in force. Manufacturer handoff NOT READY.
+
+
+## 172. 2026-11-29 — MM testbench observability refinement
+
+See `docs/sunnyone/MM_PRE_DISPATCH_GUARD_TESTBENCH_OBSERVABILITY_AUDIT_2026-11-29.md`. Source inspection confirmed the Verilator harness currently reports only run status and per-slice instruction counts; the Python runner has no structured MM side-effect counters. The proposed simulation-only monitor belongs inside `otpu_slice`, avoiding fragile testbench hierarchy references. It must count MXU start/release, accepted A/B requests, **grouped port-W requests and returned beats for WG>1**, MXU TMEM write lanes after grant masking, and ACT data/scale writes. The separate port-W path was missing from the prior monitor checklist and is now explicitly included. No RTL/test/workflow implementation or tests are claimed. Protected main remains untouched; no duplicate historical test runs or spend. Manufacturer handoff remains NOT READY.
