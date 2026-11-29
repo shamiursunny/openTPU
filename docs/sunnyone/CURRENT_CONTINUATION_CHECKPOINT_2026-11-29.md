@@ -102,13 +102,13 @@ No RTL, test source or workflow implementation changed and no tests ran in this 
 
 This section supersedes older HEAD, ahead-count and Actions timestamps above.
 
-- Latest feature HEAD after the audit documentation commit: `45abd7b4c84a161ffdd967fa1ccd90e10fa6b704`.
-- Main remains `d84db55712aba0d40811d7762cb052f05d55b7e5`; live compare is 1,291 ahead / 0 behind.
+- Latest feature HEAD before this checkpoint refresh: `df5935730232caca8376b616ef8c6af81721a888`.
+- Main remains `d84db55712aba0d40811d7762cb052f05d55b7e5`; live compare is 1,294 ahead / 0 behind.
 - Branch-scoped Actions collection: 939 historical runs; 0 queued and 0 in progress. Latest recorded success remains run `46132183828`, 47 passed at exact source `3cc1ec1d0aaee797022cc355e68e8451a13c4e6b`.
-- The live audit is recorded in `docs/sunnyone/CONTINUATION_ADDENDUM_2026-11-30_LIVE_AUDIT.md`.
+- The live audit is recorded in `docs/sunnyone/CONTINUATION_ADDENDUM_2026-11-30_LIVE_AUDIT.md`. The project tracker section 174 and manufacturer readiness matrix also contain the 2026-11-30 refresh.
 - No RTL, test or workflow implementation changed; no tests ran; no new pass is claimed. The GitHub connector does not expose workflow dispatch. An authorised actor must dispatch the exact-SHA baseline.
 - The MM guard and its raw-word test/monitor/workflow gates remain OPEN. Exact DRAM aperture remains deferred; AW overflow is not a substitute.
 - Main remains absolutely off-limits. Preserve historical successful test evidence and exclusions. No PPA retry or spend.
 - Manufacturer handoff remains **NOT READY**.
 
-Resume from the 2026-11-30 live audit, not the stale feature HEAD values in the earlier checkpoint body.
+Resume from the 2026-11-30 live audit, not the stale feature HEAD values in the earlier checkpoint body. The final checkpoint refresh itself is a documentation-only commit; re-resolve the branch ref on the next continuation.
