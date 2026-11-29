@@ -3686,3 +3686,16 @@ See `docs/sunnyone/CONTINUATION_ADDENDUM_2026-11-29_2332_LIVE_STATE.md`.
 - Reconciled target contract: GALL derives from WG>1; SPLMM requires SEQ_WC && WG>1; FIFO residency remains mode-specific; PAIR has no separate target capability. Exact DRAM byte-aperture validation remains deferred until one correct byte-aperture contract is propagated across simulation, board and ASIC; AW overflow is not equivalent.
 - No RTL, test or workflow implementation changed; no tests ran; no new pass is claimed. The connected GitHub tools do not expose workflow dispatch. Obtain authorised exact-SHA pre-guard baseline execution after tests/monitor/workflow are implemented; only then edit production sequencer/slice guard logic.
 - Preserve all exact-SHA historical evidence; do not rerun RTL groups 3.1/3.2/4 solely for reassurance or restart cancelled run `45765362426`. Zero spend; no PPA retry. Manufacturer handoff remains **NOT READY**.
+
+
+## 174. 2026-11-30 — live continuation audit
+
+See `docs/sunnyone/CONTINUATION_ADDENDUM_2026-11-30_LIVE_AUDIT.md` and the refreshed current continuation checkpoint.
+
+- Live feature HEAD before this tracker update: `45abd7b4c84a161ffdd967fa1ccd90e10fa6b704`; main remains `d84db55712aba0d40811d7762cb052f05d55b7e5`; compare 1,291 ahead / 0 behind.
+- Branch-scoped Actions: 939 historical runs, 0 queued and 0 in progress. Latest recorded successful workload harness remains run `46132183828`, 47 passed at exact tested source `3cc1ec1d0aaee797022cc355e68e8451a13c4e6b`. No new workflow was dispatched.
+- Revalidated that the synthesizable MM pre-dispatch guard, raw-word MM tests, structured cycle-level no-side-effect monitor/parser and manual exact-SHA workflow remain unimplemented. The grouped port-W request/return path must be monitored for WG>1.
+- Parameter contract remains: GALL derives from WG>1; SPLMM requires MXU_SPL, SEQ_WC and WG>1; FIFO residency is mode-specific; PAIR is not a separate target capability. Exact DRAM byte-aperture validation remains deferred and AW overflow is not equivalent.
+- No RTL/test/workflow implementation changed and no tests ran. No new pass is claimed. The connected GitHub tool surface does not expose workflow dispatch; an authorised actor must run the pre-guard baseline at an exact SHA.
+- Main remains absolutely off-limits. Preserve prior passing evidence and do not rerun groups 3.1/3.2/4 solely for reassurance or restart cancelled run `45765362426`. Zero spend; no PPA retry or hardware purchase.
+- Manufacturer handoff remains **NOT READY**. Formal/SVA, CDC/RDC, lint closure, DFT, SRAM mapping, production interfaces, FPGA fit, physical signoff and manufacturer dossier remain open.
