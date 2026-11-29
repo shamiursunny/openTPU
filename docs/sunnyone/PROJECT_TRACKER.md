@@ -3673,3 +3673,16 @@ See `docs/sunnyone/MM_PRE_DISPATCH_GUARD_LIVE_INTEGRATION_CENSUS_2026-11-29.md`.
 ## 172. 2026-11-29 — MM testbench observability refinement
 
 See `docs/sunnyone/MM_PRE_DISPATCH_GUARD_TESTBENCH_OBSERVABILITY_AUDIT_2026-11-29.md`. Source inspection confirmed the Verilator harness currently reports only run status and per-slice instruction counts; the Python runner has no structured MM side-effect counters. The proposed simulation-only monitor belongs inside `otpu_slice`, avoiding fragile testbench hierarchy references. It must count MXU start/release, accepted A/B requests, **grouped port-W requests and returned beats for WG>1**, MXU TMEM write lanes after grant masking, and ACT data/scale writes. The separate port-W path was missing from the prior monitor checklist and is now explicitly included. No RTL/test/workflow implementation or tests are claimed. Protected main remains untouched; no duplicate historical test runs or spend. Manufacturer handoff remains NOT READY.
+
+
+## 173. 2026-11-29 — live state refresh and MM guard execution boundary
+
+See `docs/sunnyone/CONTINUATION_ADDENDUM_2026-11-29_2332_LIVE_STATE.md`.
+
+- Live feature HEAD before this documentation-only update: `a4319eb34f29e427a8f648cf1004767922c35c0a`; main baseline: `d84db55712aba0d40811d7762cb052f05d55b7e5`; compare 1,285 ahead / 0 behind.
+- GitHub branch metadata reports `protected=false` for main and the feature branch. This is a control gap; the user's no-write rule for main remains absolute. No main write occurred.
+- Branch-scoped Actions: 939 historical runs, 0 queued, 0 in progress. Latest recorded run remains workload harness `46132183828`, 47 passed at exact source `3cc1ec1d0aaee797022cc355e68e8451a13c4e6b`; no new workflow was dispatched.
+- Rechecked sequencer/slice/rtlsim/testbench source blobs. The synthesizable MM guard, raw-word test module, structured side-effect monitor/parser and manual exact-SHA workflow are still absent. The separate WG>1 grouped port-W request/return path must be observed.
+- Reconciled target contract: GALL derives from WG>1; SPLMM requires SEQ_WC && WG>1; FIFO residency remains mode-specific; PAIR has no separate target capability. Exact DRAM byte-aperture validation remains deferred until one correct byte-aperture contract is propagated across simulation, board and ASIC; AW overflow is not equivalent.
+- No RTL, test or workflow implementation changed; no tests ran; no new pass is claimed. The connected GitHub tools do not expose workflow dispatch. Obtain authorised exact-SHA pre-guard baseline execution after tests/monitor/workflow are implemented; only then edit production sequencer/slice guard logic.
+- Preserve all exact-SHA historical evidence; do not rerun RTL groups 3.1/3.2/4 solely for reassurance or restart cancelled run `45765362426`. Zero spend; no PPA retry. Manufacturer handoff remains **NOT READY**.
