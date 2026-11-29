@@ -3605,3 +3605,15 @@ See `docs/sunnyone/CONTINUATION_ADDENDUM_2026-11-29_FAST_TRACK_AUDIT.md` and the
 - Existing FSUM raw-word RTL tests provide a pre-dispatch test pattern, but dedicated MM no-side-effect observability is still needed. A zero retired-instruction count alone is insufficient to prove no DRAM prefetch, scale read, TMEM write or ACT write.
 - No RTL, test, or workflow source changed. No new tests ran. Connected GitHub actions tools do not expose workflow dispatch; the isolated MM suite must be manually dispatched by an authorised GitHub actor at an exact SHA.
 - MM guard remains OPEN; manufacturer handoff remains NOT READY. See the census and updated continuation checkpoint for the required implementation sequence and CI containment controls.
+
+
+## 167. 2026-11-29 — live-state refresh and MM raw-word test matrix
+
+- Live feature branch HEAD at start of this continuation: `a48545b414016d598e249bef4ca362c835648f50`; parent `e6208ce9d2d071ef149499ff125da9a9ee761892`. Main independently resolved to `d84db55712aba0d40811d7762cb052f05d55b7e5`, unchanged and off-limits. Live compare: 1,249 ahead / 0 behind. Subsequent commits in this continuation are documentation-only; re-resolve the live ref before any source change.
+- Added `docs/sunnyone/MM_PRE_DISPATCH_GUARD_RAW_WORD_TEST_MATRIX_2026-11-29.md`: raw eight-word MM test families, no-side-effect monitor requirements, exact legal-boundary and one-past checks, back-pressure tests, sentinel non-execution and manual-only exact-SHA CI contract.
+- Added `docs/sunnyone/CONTINUATION_ADDENDUM_2026-11-29_STATE_REFRESH.md` and refreshed current checkpoint, manufacturer readiness matrix and project resume pointer.
+- This continuation changed documentation only. No RTL, test source or workflow implementation changed; no tests were executed; no new passing result is claimed.
+- MM pre-dispatch guard remains OPEN. GALL must be an explicitly resolved target capability; do not infer it solely from WG>1 without proving the target invariant. Exact DRAM_BYTES is not uniformly propagated across simulation, board and ASIC tops; AW overflow is not equivalent to aperture validation.
+- Connected GitHub tools do not expose workflow dispatch. The manual-only MM workflow must be dispatched by an authorised actor at an exact SHA before sequencer/slice RTL edits. Do not weaken broad CI.
+- Preserve prior successful exact-SHA evidence. Do not rerun historical RTL groups 3.1/3.2/4 solely for reassurance; do not restart cancelled run 45765362426. Zero spend; no PPA retry or hardware purchase.
+- Manufacturer handoff remains **NOT READY**. Outstanding gates include implementation and focused MM verification, lint/width/latch/UNOPTFLAT closure, formal/SVA, CDC/RDC, DFT, SRAM mapping, production PCIe/SerDes/DMA/IOMMU/DDR interfaces, board fit, routed physical signoff, measured power/thermal/reliability, and manufacturer-specific evidence.
