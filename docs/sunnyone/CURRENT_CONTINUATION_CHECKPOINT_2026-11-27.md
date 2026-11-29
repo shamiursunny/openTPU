@@ -927,3 +927,17 @@ See `docs/sunnyone/MM_PRE_DISPATCH_GUARD_LIVE_INTEGRATION_CENSUS_2026-11-29.md`.
 ## 2026-11-29 — MM testbench observability correction
 
 Read `MM_PRE_DISPATCH_GUARD_TESTBENCH_OBSERVABILITY_AUDIT_2026-11-29.md`. The current harness exposes error/halted and instruction count but not structured side-effect evidence. A simulation-only monitor should be implemented inside `otpu_slice` and parsed by `rtlsim.py`; it must include the previously omitted WG>1 grouped port-W request and returned-beat path, in addition to A/B, start/release, MXU TMEM writes, and ACT writes. This is still a design audit only: no RTL/test/workflow code changed, no tests ran, and no pass is newly claimed. Manufacturer readiness remains **NOT READY**.
+
+
+## 2026-11-30 — FPGA platform reuse decision
+
+Read `FPGA_PLATFORM_REUSE_AND_PROTOTYPE_ROUTE_2026-11-30.md` before selecting or purchasing any prototype hardware.
+
+- Important source correction: the repository already documents established FPGA implementations, not just a future FPGA concept.
+- Preferred reuse path if already accessible: Inspur YPCB-00338 / Kintex-7 XC7K480T, target `targets/ypcb-00338.toml`. The repository records board build instructions, historical utilization/timing reports, production bitstream history and real-model operation. Vivado device licensing is a material cost/access constraint; the free edition does not include XC7K480T.
+- Higher-capacity alternative if already accessible: BCU1525 / VU9P, target `targets/bcu1525-wg.toml`. The build requires VU9P-enabled Vivado, at least 32 GB host RAM, four compatible DDR4 UDIMMs, active cooling, Linux XDMA and JTAG. Physical board/DIMM compatibility must be checked.
+- These are documented historical project integrations, not fresh current-feature-HEAD synthesis/programming results. No current build or board test was run in this continuation.
+- Do not purchase VCK190, Alveo V80, Lattice or another FPGA board yet. New FPGA families require new target, technology, board/memory/host integration, constraints and verification. Reuse an existing supported board or request lab/manufacturer access first.
+- Clarify accelerator/host roles: FPGA fabric runs the accelerator RTL; a board's embedded Arm/RISC-V processor, if any, is not a substitute for the accelerator datapath. Existing documented openTPU boards use a host PC over PCIe.
+- Added and read back the platform route report; its commit is `b1db77c156c2851b3ec6d42725b9b6c3bcc9c226`, report blob `28ad7e7f9e3474fbf3148986f825df7e194af575`.
+- No RTL, tests, workflows or hardware were changed/run; no spend authorised. MM pre-dispatch guard remains 0/7 implementation-and-verification tasks. Manufacturer handoff remains NOT READY. Protected main remains off-limits.
