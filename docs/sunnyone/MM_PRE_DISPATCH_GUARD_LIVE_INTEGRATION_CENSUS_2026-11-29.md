@@ -77,3 +77,8 @@ A single exact aperture value cannot be safely inferred at the sequencer from AW
 ## 7. Constraints
 
 No writes to protected main. Do not rerun historical RTL groups 3.1/3.2/4 or cancelled run `45765362426`. No PPA retry, spend, board purchase, licence, fabrication or lab work without explicit approval. No manufacturer-readiness promotion from source inspection alone.
+
+
+## 2026-11-29 testbench observability correction
+
+See `MM_PRE_DISPATCH_GUARD_TESTBENCH_OBSERVABILITY_AUDIT_2026-11-29.md`. The earlier monitor scope omitted the distinct grouped port-W path used by WG>1. The complete candidate monitor now includes MXU start/release, accepted port-A and port-B requests, accepted port-W requests and returned W beats, MXU TMEM write lanes after grant masking, and ACT data/scale writes. The common implementation point is simulation-only instrumentation inside `otpu_slice`, with structured counters printed on the existing dump event; `tb_top` currently emits only RESULT and per-slice instruction counts, and `rtlsim.py` does not parse these MM side-effect counters. This is a design refinement only: no RTL/test/workflow code changed and no tests ran.
