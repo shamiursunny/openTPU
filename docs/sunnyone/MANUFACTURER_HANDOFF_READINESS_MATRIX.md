@@ -46,3 +46,10 @@ The normative MM guard contract, raw-word test matrix and integration census wer
 - Exact DRAM aperture propagation is unresolved; AW overflow does not establish configured aperture compliance.
 - A manual-only exact-SHA workflow and authorised baseline dispatch are prerequisites before production RTL edits.
 - No RTL/test/workflow changes or test results are claimed. Protected main remains untouched; no PPA retry, spend or historical duplicate reruns.
+
+
+## 2026-11-29 — MM guard integration census
+
+See `MM_PRE_DISPATCH_GUARD_LIVE_INTEGRATION_CENSUS_2026-11-29.md`.
+
+The common slice already has the required geometry/FIFO/target parameter sources; its sequencer instantiation is the missing geometry/capability handoff. Production paths are simulation top, FPGA board (single and multi-slice), and ASIC top/chip wrapper. Exact DRAM byte aperture is not common across these paths and remains deferred until a unified contract is propagated. No-side-effect proof needs accepted-handshake instrumentation; instruction counts alone are insufficient. No RTL or test pass is claimed. Manufacturer readiness remains **NOT READY**.
