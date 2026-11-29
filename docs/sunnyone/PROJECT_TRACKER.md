@@ -3629,3 +3629,13 @@ See `docs/sunnyone/CONTINUATION_ADDENDUM_2026-11-29_LIVE_SOURCE_AUDIT.md`.
 - No RTL/test/workflow source changed and no tests ran. No new passing result is claimed.
 - Next gate: freeze the target parameter/aperture contract; finish the all-variant instantiation census; implement raw-word tests and cycle-level no-side-effect observability; add/review a manual-only exact-SHA workflow and obtain authorised dispatch; then implement the widened synthesizable R-stage guard.
 - Do not weaken broad CI or rerun successful groups 3.1/3.2/4 for reassurance; do not restart cancelled run 45765362426. Zero spend; no PPA retry or hardware purchase. Manufacturer handoff remains NOT READY.
+
+## 169. 2026-11-29 — MM parameter freeze and RTL parity review
+
+See `docs/sunnyone/MM_PRE_DISPATCH_GUARD_PARAMETER_FREEZE_REVIEW_2026-11-29.md`.
+
+- Source resolved GALL as WG>1 in target.py and MXU GA localparam; no independent GALL sequencer parameter needed for production targets.
+- Verified FIFO residency predicates from otpu_mxu.sv simulation assertions: natural replay M>MCOLS (int8 KB<=DEPTH, packed-4 ceil(KB/2)<=DEPTH); grouped replay WG>1 + grouped command + M>1 (KB<=DEPTH). No universal FIFO_DEPTH>=ACT_BLOCKS rule.
+- Identified exact simulator/RTL gaps: PAIR+W8 not rejected by a corresponding MXU assertion; RMAX/ASCALE M>MCOLS assertion only applies under GA, unlike simulator's WG-independent check. These belong in the pre-dispatch guard.
+- SPLMM requires SEQ_WC && WG>1 in target.py. Exact DRAM aperture remains unresolved at sequencer/slice boundary.
+- No RTL/tests/workflow edits; no tests run. No new verification claim.
