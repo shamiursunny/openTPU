@@ -18,7 +18,7 @@ Source blob SHAs:
 ### Production/active module
 
 - The active module definition is `rtl/seq/otpu_seq.sv`.
-- The direct instantiation found in the active hierarchy is `u_seq` in `rtl/top/otpu_slice.sv` (near line 355).
+- The direct instantiation *site* in the active hierarchy is `u_seq` in `rtl/top/otpu_slice.sv` (near line 355). `rtl/top/otpu_top.sv` generates one `otpu_slice` per `s` in `for (genvar s = 0; s < S; s++)`, so elaboration creates `S` sequencer instances from this single site.
 - `rtl/top/otpu_top.sv` is the slice-level integration layer; the simulation top `sim/verilator/tb_top.sv` instantiates `otpu_top`.
 - Board integration wrappers route through the supported top hierarchy rather than adding a separately observed `otpu_seq` instance.
 - The active `u_seq` instance currently passes `WG`, `AW`, `QONCE`, `FSUM` and existing sequencer configuration parameters, but not the full MM geometry/capability contract (`MCOLS`, `ACT_ROWS`, `ACT_BLOCKS`, `FIFO_DEPTH`, `KT`, `SPLMM`).
