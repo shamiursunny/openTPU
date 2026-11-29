@@ -3,7 +3,7 @@
 Last reconciled: 2026-11-30
 Repository: `shamiursunny/openTPU`
 Working branch: `sunnyone/commercial-profitability-architecture-2026-11-23`
-Feature HEAD verified: `9b1f1abd6089e6b7235787c8fab193a9c6dac66e`
+Feature HEAD at the start of this continuation: `597c24c40a19de4809881b53fc54dfdc95852f09` (documentation-only platform/checkpoint updates follow)
 Protected/off-limits main baseline: `d84db55712aba0d40811d7762cb052f05d55b7e5`
 Live comparison: 1,295 ahead / 0 behind.
 Manufacturer handoff: **NOT READY**.
@@ -80,3 +80,15 @@ When the user says **“Continue and complete the remaining tasks”**:
 6. Keep the progress count evidence-based. Increment only when the task's completion evidence exists.
 7. Keep manufacturer handoff **NOT READY** until all independent readiness gates are closed.
 
+
+
+## FPGA platform reuse review — 2026-11-30
+
+See `FPGA_PLATFORM_REUSE_AND_PROTOTYPE_ROUTE_2026-11-30.md`.
+
+- Source review confirms two existing FPGA integrations in this repository: YPCB-00338 / Kintex-7 XC7K480T (`targets/ypcb-00338.toml`) and BCU1525 / VU9P (`targets/bcu1525-wg.toml`). These are stronger prototype leads than buying a new Versal/Alveo/Lattice board.
+- YPCB-00338 is preferred for reuse if the exact card and compatible Vivado entitlement are already accessible. Its docs record historical production bitstreams, board tests and real-model execution. Vivado licensing for XC7K480T is not included in the free edition.
+- BCU1525 is a higher-capacity alternative only if the card, four compatible DDR4 UDIMMs, cooling, Linux XDMA/JTAG host and VU9P-enabled Vivado are already accessible. The board documentation contains explicit hardware/DIMM identity caveats.
+- Historical documentation and measured build reports are not fresh current-feature-HEAD synthesis or board-test evidence. No board was selected for purchase, no new target was added, and no hardware/build was run.
+- The report was created in commit `b1db77c156c2851b3ec6d42725b9b6c3bcc9c226`, read-back blob `28ad7e7f9e3474fbf3148986f825df7e194af575`. The continuation checkpoint was updated in commit `597c24c40a19de4809881b53fc54dfdc95852f09`, blob `7e7c2599045ff7b6bef487bd0cc9421dc9da4ab3`.
+- MM release progress remains **0/7**. This platform review does not count as MM implementation or verification. Manufacturer handoff remains **NOT READY**.
