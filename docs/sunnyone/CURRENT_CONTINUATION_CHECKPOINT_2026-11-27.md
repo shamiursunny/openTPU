@@ -897,3 +897,16 @@ The user asked for a complete review, finalisation and durable save of the SUNNY
 - Manufacturer owns process-specific PHY/macro integration, physical signoff, silicon validation, yield, qualification and production. Production cost optimisation follows evidence from prototype and manufacturer quotes.
 
 No RTL, test or workflow source changed and no tests were launched by this plan save. Main remains prohibited for writes. Current engineering blockers and historical test exclusions remain in force.
+
+
+## 2026-11-29 — MM guard execution-gate refresh
+
+See `docs/sunnyone/CONTINUATION_ADDENDUM_2026-11-29_MM_GUARD_EXECUTION_GATE.md`.
+
+- Live feature HEAD before this documentation series: `da141ca46433ce0b684343d315b4c1a727e0c48e`; main remains `d84db55712aba0d40811d7762cb052f05d55b7e5`; compare 1,272 ahead / 0 behind.
+- Branch-scoped Actions poll: 0 in-progress, 0 queued. No workflow dispatch is exposed by the connected GitHub tools.
+- Reconciled MM target contract: GALL derives from WG>1; SPLMM requires SEQ_WC and WG>1; FIFO residency is mode-specific; no universal FIFO_DEPTH>=ACT_BLOCKS rule.
+- Current sequencer still has no synthesizable MM pre-dispatch guard. Raw-word tests and cycle-level side-effect monitors are not yet implemented. Exact DRAM aperture propagation remains unresolved; AW overflow is not a substitute.
+- Safe gate order: complete all-wrapper parameter/aperture contract; implement raw-word tests and no-side-effect observability; add manual-only exact-SHA workflow; obtain authorised baseline dispatch; then implement the widened R-stage guard and focused regression.
+- This update and its addendum are documentation-only. No RTL, test or workflow implementation changed; no tests ran; no new pass is claimed.
+- Preserve zero-spend, no-main-write, no duplicate historical groups 3.1/3.2/4, and cancelled run 45765362426 exclusions. Manufacturer handoff remains **NOT READY**.
