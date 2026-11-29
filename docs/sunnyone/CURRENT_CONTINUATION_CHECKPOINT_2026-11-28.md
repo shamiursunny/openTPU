@@ -27,3 +27,13 @@ Latest source/workflow audit: `docs/sunnyone/CONTINUATION_ADDENDUM_2026-11-29_LI
 - No RTL, test or workflow source changed; no tests were run. Do not call this a verification pass.
 - MM guard remains the critical next implementation gate. Freeze target parameters/aperture, finish instantiation census, implement raw-word tests plus cycle-level no-side-effect monitoring, establish the manual exact-SHA workflow and authorised dispatch, then implement the synthesizable R-stage guard.
 - Main remains off-limits; zero spend; preserve historical successful tests and cancelled run 45765362426; manufacturer handoff remains NOT READY.
+
+## 2026-11-29 follow-on — MM parameter freeze review
+
+New source-backed review: `docs/sunnyone/MM_PRE_DISPATCH_GUARD_PARAMETER_FREEZE_REVIEW_2026-11-29.md`.
+
+- Resolved production GALL invariant: target `opentpu/target.py` derives `GALL = WG > 1`; RTL MXU independently defines `GA = (WG > 1)`. No separate GALL sequencer parameter is needed for supported hardware target builds.
+- Resolved FIFO admission from MXU source assertions: natural replay only at M>MCOLS (int8 KB<=DEPTH; packed 4-bit ceil(KB/2)<=DEPTH); grouped replay only at WG>1, grouped command, M>1 (KB<=DEPTH). No universal FIFO_DEPTH>=ACT_BLOCKS rule.
+- Confirmed simulator/RTL assertion gaps: PAIR+W8 lacks matching MXU assertion; RMAX/ASCALE M<=MCOLS is asserted only for GA in MXU, while ISA simulator applies it for WG=1 too. Sequencer must reject both pre-dispatch.
+- SPLMM target prerequisite is SEQ_WC && WG>1; actual slice WAITC wiring must be verified during implementation. Exact DRAM aperture remains unresolved across board/simulation/ASIC integration.
+- No RTL/test/workflow changes and no tests run. Next: implement raw-word tests and test-only cycle monitors, isolate a manual exact-SHA workflow, then R-stage guard. Main off-limits; no spend; manufacturer handoff NOT READY.
