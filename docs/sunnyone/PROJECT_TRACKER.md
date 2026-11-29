@@ -3643,3 +3643,16 @@ See `docs/sunnyone/MM_PRE_DISPATCH_GUARD_PARAMETER_FREEZE_REVIEW_2026-11-29.md`.
 ## 2026-11-29 GALL contract reconciliation
 
 The normative MM guard contract, raw-word test matrix and integration census were reconciled against the source-backed parameter freeze review. For supported production hardware targets, GALL is derived as `WG > 1` by `opentpu/target.py` and `otpu_mxu.sv`; the sequencer already receives WG, so no separate GALL parameter is required. Removed the unsupported idea of a separate PAIR target capability. SPLMM remains a distinct target capability requiring the target's `SEQ_WC && WG > 1` prerequisites. No RTL, test source or workflow was changed; no tests were executed. The guard implementation remains blocked pending raw-word tests, cycle-level side-effect observability, a manual exact-SHA workflow and the authorised baseline run. Exact DRAM aperture remains unresolved and is not covered by AW overflow alone. Protected `main` remains untouched; no historical RTL groups or PPA were rerun.
+
+
+## 170. 2026-11-29 — MM guard execution-gate refresh
+
+See `docs/sunnyone/CONTINUATION_ADDENDUM_2026-11-29_MM_GUARD_EXECUTION_GATE.md`.
+
+- Feature HEAD before this documentation update: `da141ca46433ce0b684343d315b4c1a727e0c48e`; main unchanged at `d84db55712aba0d40811d7762cb052f05d55b7e5`; compare 1,272 ahead / 0 behind.
+- Actions poll: 0 in-progress and 0 queued; no manual workflow dispatch capability is exposed in the connected tools.
+- Contract reconciliation: GALL=(WG>1); SPLMM requires SEQ_WC && WG>1; FIFO residency checks apply only to their documented replay modes; no universal FIFO_DEPTH>=ACT_BLOCKS.
+- Current sequencer lacks the synthesizable MM pre-dispatch guard. Raw-word test implementation and cycle-level no-side-effect monitors remain pending. Exact DRAM aperture is unresolved across wrappers.
+- No RTL/test/workflow implementation changed and no tests ran. The update is documentation-only; no new verification result.
+- Next gate: freeze wrapper parameter/aperture path, implement tests/monitors, add a manual-only exact-SHA workflow, obtain authorised baseline execution, then implement and focus-test the guard.
+- Preserve no-main-write, zero-spend, no PPA retry and historical test exclusions. Manufacturer handoff remains **NOT READY**.
