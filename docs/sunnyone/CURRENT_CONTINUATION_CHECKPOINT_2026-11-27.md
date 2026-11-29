@@ -922,3 +922,8 @@ See `docs/sunnyone/MM_PRE_DISPATCH_GUARD_LIVE_INTEGRATION_CENSUS_2026-11-29.md`.
 - Exact DRAM aperture remains explicitly deferred: simulation DRAM_WORDS, board DRAM_LOG2 and ASIC physical address-map are not one common current sequencer parameter. AW wrap/overflow is not exact aperture validation.
 - Side-effect verification requires accepted-handshake counters/traces. Current rtlsim summary exposes error and instruction count, which alone cannot prove absence of MXU/DRAM/TMEM/ACT side effects.
 - This was a source/documentation audit only. No RTL/test/workflow changes and no tests executed. Next: parameter plumbing, test-only monitors, raw-word tests, manual exact-SHA workflow, authorised baseline, then guard implementation. No-main-write, no duplicate historical test runs, zero spend. Manufacturer handoff NOT READY.
+
+
+## 2026-11-29 — MM testbench observability correction
+
+Read `MM_PRE_DISPATCH_GUARD_TESTBENCH_OBSERVABILITY_AUDIT_2026-11-29.md`. The current harness exposes error/halted and instruction count but not structured side-effect evidence. A simulation-only monitor should be implemented inside `otpu_slice` and parsed by `rtlsim.py`; it must include the previously omitted WG>1 grouped port-W request and returned-beat path, in addition to A/B, start/release, MXU TMEM writes, and ACT writes. This is still a design audit only: no RTL/test/workflow code changed, no tests ran, and no pass is newly claimed. Manufacturer readiness remains **NOT READY**.
