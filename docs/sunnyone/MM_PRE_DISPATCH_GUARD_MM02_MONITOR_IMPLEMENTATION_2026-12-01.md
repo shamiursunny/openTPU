@@ -49,6 +49,26 @@ Observed workflow fan-out includes runs `46497459473`, `46497459502`, `464974595
 
 Before any further source edits, review and repair workflow path filters / trigger policy so MM work cannot fan out into unrelated regressions. The isolated MM workflow itself is still narrowly scoped to its test and workflow paths. The manual-only versus scoped push-trigger deviation remains open for explicit project reconciliation.
 
+## First validation result — run 46497527319
+
+The exact-SHA run completed on source SHA `77e95ba5aae836e8f73a99bd3d62788ff2a75a21`.
+
+- Verilator 5.032 compiled the instrumented RTL and executed the full focused test file.
+- Result: **1 passed, 5 failed in 52.26 seconds**.
+- The eight-word encoding test passed.
+- All five malformed-MM simulations produced both `MMGUARD` and `MMGUARDW` records; parser cardinality checks passed for the single-slice configuration. This verifies the basic monitor/record/parser path for WG=1.
+- Each malformed case failed the intended no-side-effect assertion. The recorded effects were:
+  - `zero_n`: start=1, release=1; no accepted A/B request and no TMEM/ACT write.
+  - `pair_int8`: start=1, release=1, B accepted=1, TMEM write lanes=1.
+  - `rmax_columns_exceed_mcols_wg1`: start=1, release=1, A accepted=1, B accepted=1, TMEM write lanes=10.
+  - `ascale_columns_exceed_mcols_wg1`: start=1, release=1, B accepted=1, TMEM write lanes=5.
+  - `rsc_nvfp4`: start=1, release=1, A accepted=1, B accepted=1, TMEM write lanes=1.
+- All five cases recorded zero ACT data/scale writes and zero LDA data/scale writes. All five recorded zero grouped port-W accepted requests and returned beats, but the configuration is WG=1, so this does **not** validate the WG>1 port-W path.
+- Run: https://github.com/shamiursunny/openTPU/actions/runs/46497527319
+- Artifact ID: `15414034710`; [download the run artifact](https://github.com/shamiursunny/openTPU/actions/runs/46497527319/artifacts/15414034710)
+
+Interpretation: this is valuable pre-guard evidence that these malformed encodings reach MXU start/release, and four of the five also cause accepted memory requests and/or granted TMEM writes. The current pre-guard design therefore violates the desired reject-before-dispatch/no-side-effect behaviour for these cases. This is not a guard pass. It also demonstrates that the new monitor is compiling and producing parseable data for the WG=1 configuration.
+
 ## Limitations and remaining MM-02 work
 
 This is an initial monitor implementation, not a completed proof:
