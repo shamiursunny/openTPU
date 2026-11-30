@@ -72,7 +72,7 @@ These are execution-capability blockers, not design completion. Do not label the
 
 When the user says **“Continue and complete the remaining tasks”**:
 
-1. Read this ledger and `CURRENT_CONTINUATION_CHECKPOINT_2026-11-29.md`.
+1. Read this ledger and `CURRENT_CONTINUATION_CHECKPOINT_2026-11-30.md`.
 2. Re-resolve feature HEAD, main SHA and ahead/behind count. Inspect current Actions state and available execution/dispatch capabilities.
 3. Check whether a real repository checkout and Verilator/pytest runner are available. If available, start with MM-01/MM-02/MM-03 and record exact source SHA and actual test evidence. If not, state the blocker and do not make speculative RTL/test edits.
 4. Do not repeat source audits already captured here unless a relevant source blob changed.
@@ -92,3 +92,15 @@ See `FPGA_PLATFORM_REUSE_AND_PROTOTYPE_ROUTE_2026-11-30.md`.
 - Historical documentation and measured build reports are not fresh current-feature-HEAD synthesis or board-test evidence. No board was selected for purchase, no new target was added, and no hardware/build was run.
 - The report was created in commit `b1db77c156c2851b3ec6d42725b9b6c3bcc9c226`, read-back blob `28ad7e7f9e3474fbf3148986f825df7e194af575`. The continuation checkpoint was updated in commit `597c24c40a19de4809881b53fc54dfdc95852f09`, blob `7e7c2599045ff7b6bef487bd0cc9421dc9da4ab3`.
 - MM release progress remains **0/7**. This platform review does not count as MM implementation or verification. Manufacturer handoff remains **NOT READY**.
+
+
+## Continuation save — 2026-11-30 (latest session)
+
+- Feature branch HEAD observed immediately before the save: `600edfc929eff3887f26ac1b50a6403b5bea5e7c`.
+- Protected main baseline: `d84db55712aba0d40811d7762cb052f05d55b7e5`; comparison at that point: 1,307 ahead / 0 behind.
+- Current session found no queued or in-progress branch workflows.
+- No engineering source, tests, or workflow files were changed; no tests were run; no MM task was completed. This state-save is documentation-only and does not increase the 0/7 MM release count.
+- Execution blocker remains: no local repository checkout, no Verilator executable, GitHub DNS/checkout unavailable in the current container, and no workflow-dispatch action exposed by the connected GitHub tools.
+- Historical 47/47 harness result remains valid only for exact SHA `3cc1ec1d0aaee797022cc355e68e8451a13c4e6b` (run `46132183828`); it is not current-HEAD or MM guard evidence.
+- Next: obtain an executable checkout with Python/pytest and Verilator; implement and validate MM-01/MM-02/MM-03; obtain authorised exact-SHA baseline before production RTL guard edits. Preserve all no-rerun and main-branch restrictions in the checkpoint.
+- Manufacturer handoff remains **NOT READY**.
