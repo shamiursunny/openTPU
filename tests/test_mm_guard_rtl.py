@@ -15,7 +15,7 @@ SCALES = 0x20000
 OUT = 0
 
 
-def raw_mm(*, n=1, kb=1, k0=0, rs=32, ors=1, m=1, ab=0, srs=32,
+def raw_mm(*, n=1, kb=1, k0=0, rs=32, ors=1, m=1, ab=0, ssa=SCALES, srs=32,
            wf=I.W8, flags=0, grp=1):
     """Encode MM's complete eight-word instruction without semantic validation."""
     word0_flags = flags | (wf << 4)
@@ -25,7 +25,7 @@ def raw_mm(*, n=1, kb=1, k0=0, rs=32, ors=1, m=1, ab=0, srs=32,
         flags=word0_flags,
         w=[
             DATA,                              # w1: weight DRAM address
-            SCALES,                            # w2: scale DRAM address
+            ssa,                               # w2: scale DRAM/TMEM scale address
             OUT,                               # w3: output TMEM address
             n | (kb << 16) | (k0 << 24),       # w4: N, KB, k0
             rs,                                # w5: row/group stride (KT clear)
@@ -69,7 +69,7 @@ def test_mm_raw_instruction_is_exactly_eight_words():
         ("rmax_columns_exceed_mcols_wg1",
          {"m": 5, "ors": 5, "flags": I.F_RMAX}),
         ("ascale_columns_exceed_mcols_wg1",
-         {"m": 5, "ors": 5,
+         {"m": 5, "ors": 5, "ssa": 1024,
           "flags": I.F_UNIT | I.F_ACC | I.F_ASCALE}),
         ("rsc_nvfp4", {"wf": I.WNV, "flags": I.F_RSC}),
     ],
