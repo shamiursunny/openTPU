@@ -117,3 +117,14 @@ See `FPGA_PLATFORM_REUSE_AND_PROTOTYPE_ROUTE_2026-11-30.md`.
 - No tests were run and no RTL, testbench or workflow implementation was changed in this refresh. This is a documentation-only continuity update and does not increase engineering completion.
 - Preserve exclusions: no rerun of RTL groups 3.1/3.2/4 solely for reassurance; do not restart cancelled run `45765362426`; do not edit production MM guard RTL before MM-01 through MM-04 are satisfied; no paid expenditure.
 - Manufacturer handoff remains **NOT READY**. Overall project completion percentage remains unassigned; MM sequence is **0/7 (0%)**.
+
+
+## User directive — automate remaining verification in GitHub Actions (2026-11-30)
+
+Standing requirement: implement the remaining engineering verification as a safe, maintainable GitHub Actions pipeline wherever possible. The intended end state is an ordered, exact-SHA workflow suite that runs the required remaining checks and produces durable logs/artifacts and a clear pass/fail summary, rather than relying on repeated manual instructions.
+
+The pipeline must respect the frozen MM-01..MM-07 dependency order, the pre-guard baseline gate, branch isolation, deterministic test selection, pinned toolchains, concurrency/timeouts, and exact-SHA assertions. It must not rerun historical RTL groups 3.1/3.2/4 just to reconfirm them, restart cancelled run 45765362426, or rerun successful run 46132183828 for reassurance. Existing broad workflow trigger fan-out must be inspected before any push-triggering commit. Protected main remains untouched. A workflow definition alone is not test evidence; each task closes only after a successful exact-SHA run and review of its logs/artifacts.
+
+Current capability caveat: the connected GitHub tools currently expose file/commit operations and workflow-run inspection/retry, but no workflow-dispatch action. A dedicated push-triggered workflow may be considered only after explicitly reviewing and documenting any deviation from the frozen manual-only MM workflow contract, and only if it is isolated from excluded broad RTL suites. Never claim dispatch or execution without returned GitHub evidence.
+
+This directive does not itself close any engineering task. MM remains 0/7; manufacturer handoff remains NOT READY.
