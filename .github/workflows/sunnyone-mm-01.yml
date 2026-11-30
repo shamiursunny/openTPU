@@ -1,6 +1,12 @@
 name: SUNNYONE MM-01 raw-word guard tests
 
 on:
+  push:
+    branches:
+      - sunnyone/commercial-profitability-architecture-2026-11-23
+    paths:
+      - 'tests/test_mm_guard_rtl.py'
+      - '.github/workflows/sunnyone-mm-01.yml'
   workflow_dispatch:
     inputs:
       ref:
@@ -28,7 +34,7 @@ jobs:
       - name: Validate requested SHA
         shell: bash
         env:
-          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          EXPECTED_SHA: ${{ inputs.expected_sha || github.sha }}
         run: |
           set -euo pipefail
           [[ "${EXPECTED_SHA}" =~ ^[0-9a-f]{40}$ ]] || {
@@ -39,7 +45,7 @@ jobs:
       - name: Check out requested revision
         uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.ref }}
+          ref: ${{ inputs.ref || github.sha }}
 
       - name: Assert exact source revision
         shell: bash
