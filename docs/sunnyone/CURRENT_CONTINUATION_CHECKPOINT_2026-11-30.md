@@ -95,3 +95,16 @@ This session has no checked-out repository and no local Verilator installation. 
 ### Exact next step
 
 Obtain a real checkout of this feature branch in an execution environment with Python/pytest and Verilator. Then implement/review MM-01 raw-word tests, MM-02 simulation-only side-effect monitor/parser, and MM-03 manual-only exact-SHA workflow. Obtain the authorised exact-SHA baseline before any production guard RTL change. Keep MM release sequence at **0/7** until evidence closes each gate. Do not rerun excluded RTL groups 3.1/3.2/4 or cancelled run `45765362426`. Manufacturer handoff remains **NOT READY**.
+
+
+## Live continuation refresh — 2026-11-30 19:31 Asia/Dhaka
+
+- Live feature branch HEAD before this documentation refresh: `93e9932f0fdacd3cdd46e7f736af13a1bd0406c1`.
+- Protected/off-limits `main` remains `d84db55712aba0d40811d7762cb052f05d55b7e5`; live comparison: **1,309 ahead / 0 behind**. No write or merge to main.
+- Branch-scoped Actions queries explicitly returned **0 in-progress / 0 queued** runs.
+- Latest confirmed harness success remains run `46132183828`, exact tested SHA `3cc1ec1d0aaee797022cc355e68e8451a13c4e6b`, **47/47 passed**. It is historical evidence only, not a current-HEAD or MM-guard test. Do not rerun it for reassurance.
+- Re-read the current checkpoint, progress ledger, harness evidence, live audit, MM instantiation census, R-stage gap audit, signal mapping and FPGA reuse report. No new implementation or execution evidence was found; MM release sequence remains **0/7**.
+- Current connected environment still provides repository inspection/file operations but no checked-out working tree, Verilator/pytest execution runner, or workflow-dispatch action. Do not create speculative/uncompiled test or RTL changes. MM-01/MM-02/MM-03 require an actual checkout and simulator; MM-04 requires an authorised exact-SHA dispatch.
+- No tests were run and no RTL, testbench or workflow implementation was changed in this refresh. This is a documentation-only continuity update and does not increase engineering completion.
+- Preserve exclusions: no rerun of RTL groups 3.1/3.2/4 solely for reassurance; do not restart cancelled run `45765362426`; do not edit production MM guard RTL before MM-01 through MM-04 are satisfied; no paid expenditure.
+- Manufacturer handoff remains **NOT READY**. Overall project completion percentage remains unassigned; MM sequence is **0/7 (0%)**.
