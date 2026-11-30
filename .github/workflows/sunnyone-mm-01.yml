@@ -66,9 +66,9 @@ jobs:
       - name: Install Verilator
         run: |
           sudo apt-get update
-          sudo apt-get install -y verilator
+          sudo apt-get install -y verilator=5.020-1
           verilator --version | tee /tmp/mm-01-verilator-version.txt
-          grep -F '5.032' /tmp/mm-01-verilator-version.txt
+          grep -F '5.020' /tmp/mm-01-verilator-version.txt
 
       - name: Install project and test dependencies
         run: |
