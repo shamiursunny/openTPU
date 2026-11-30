@@ -659,6 +659,44 @@ module otpu_slice
       $fatal(1, "otpu_slice: a unit started while in reset (ustart %b)", ustart);
 `endif
 
+`ifndef SYNTHESIS
+  // MM pre-dispatch guard observability. This monitor is simulation-only and enabled with
+  // +mmguard. Port W returns are counted in their own p_clk domain; do not fold them into clk.
+  bit mmg_enable;
+  int unsigned mmg_starts, mmg_releases, mmg_a_accepts, mmg_b_accepts, mmg_w_accepts;
+  int unsigned mmg_tmem_lanes, mmg_act_lanes, mmg_act_scale, mmg_lda_lanes, mmg_lda_scale;
+  int unsigned mmg_w_return_beats;
+  initial mmg_enable = $test$plusargs("mmguard");
+  always_ff @(posedge clk) begin
+    if (srst) begin
+      mmg_starts <= 0; mmg_releases <= 0; mmg_a_accepts <= 0; mmg_b_accepts <= 0;
+      mmg_w_accepts <= 0; mmg_tmem_lanes <= 0; mmg_act_lanes <= 0; mmg_act_scale <= 0;
+      mmg_lda_lanes <= 0; mmg_lda_scale <= 0;
+    end else if (mmg_enable) begin
+      if (ustart[U_MXU]) mmg_starts <= mmg_starts + 1;
+      if (urel) mmg_releases <= mmg_releases + 1;
+      if (mxu_areq && mxu_agnt) mmg_a_accepts <= mmg_a_accepts + 1;
+      if (mxu_breq && mxu_bgnt) mmg_b_accepts <= mmg_b_accepts + 1;
+      if (WG > 1 && mxu_pwreq && pw_rdy) mmg_w_accepts <= mmg_w_accepts + 1;
+      mmg_tmem_lanes <= mmg_tmem_lanes + $countones(w_en[W_MXU]);
+      mmg_act_lanes <= mmg_act_lanes + $countones(act_we);
+      if (asc_we) mmg_act_scale <= mmg_act_scale + 1;
+      mmg_lda_lanes <= mmg_lda_lanes + $countones(la_we);
+      if (la_swe) mmg_lda_scale <= mmg_lda_scale + 1;
+    end
+    if (mmg_enable && dump)
+      $display("MMGUARD s%0d v=1 start=%0d release=%0d a=%0d b=%0d w=%0d tmem_lanes=%0d act_lanes=%0d act_scale=%0d lda_lanes=%0d lda_scale=%0d",
+               SID, mmg_starts, mmg_releases, mmg_a_accepts, mmg_b_accepts, mmg_w_accepts,
+               mmg_tmem_lanes, mmg_act_lanes, mmg_act_scale, mmg_lda_lanes, mmg_lda_scale);
+  end
+  always_ff @(posedge p_clk) begin
+    if (srst) mmg_w_return_beats <= 0;
+    else if (mmg_enable) mmg_w_return_beats <= mmg_w_return_beats + $countones(p_we[WG-1:0]);
+    if (mmg_enable && dump)
+      $display("MMGUARDW s%0d v=1 p_we_beats=%0d", SID, mmg_w_return_beats);
+  end
+`endif
+
   // the stream engine (HAS_SS, SE_OWN above): the DMA's side (ss_*) and the VPU's (vs_*: the
   // same nets, or with SE_OWN tied off)
   logic        ss_req, ss_gnt, ss_pe, ss_in_v, ss_y_v, ss_o_v;
