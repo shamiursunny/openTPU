@@ -224,3 +224,36 @@ Some sibling runs at these SHAs had already completed, been skipped or been canc
 ### Next safe action
 
 Do not modify production RTL or `opentpu/rtlsim.py` again until the current workflow fan-out is understood and a safe isolated CI mechanism is agreed. Continue with non-mutating source/design review of the WG>1 port-W return timing, monitor reset/measurement window, and frozen MM matrix. Then prepare a controlled change plan that avoids accidental broad workflow triggers. Manufacturer handoff remains **NOT READY**; no FPGA, board, silicon, physical timing, power, thermal or manufacturer qualification is implied.
+
+
+## New-chat resume instruction — 2026-12-01 (latest saved state)
+
+When the user opens a new chat and types **“continue and complete the remaining tasks”** or **“continue”**, resume this exact project state. Do not restart from an older summary and do not ask the user to repeat repository details.
+
+### First actions in the new chat
+
+1. Re-read this checkpoint and `docs/sunnyone/MM_PRE_DISPATCH_GUARD_MM01_IMPLEMENTATION_ADDENDUM_2026-12-01.md` plus `docs/sunnyone/MM_PRE_DISPATCH_GUARD_MM02_MONITOR_IMPLEMENTATION_2026-12-01.md`.
+2. Query live GitHub branch HEAD, compare it with protected main, and inspect current workflow run states before making any changes. The saved HEAD at this checkpoint is `0d486c9812737e653252bac0c44b327c8b3c098b`, branch `sunnyone/commercial-profitability-architecture-2026-11-23`, 1,330 commits ahead / 0 behind main `d84db55712aba0d40811d7762cb052f05d55b7e5`. These are saved values, not assumptions about future live state.
+3. Check the following known fan-out runs first and determine which have completed since this checkpoint:
+   - SHA `99f09474f946946620b35add585a3e6b08061bb8`: `46497459473`, `46497459572`, `46497459556`, `46497459641`, `46497459674`.
+   - SHA `e6d4ce4426d330417163d478f11c18a5a17591da`: `46497494350`, `46497494351`, `46497494388`, `46497494424`, `46497494442`, `46497494512`.
+   At the checkpoint save, runs still active/queued included `46497494350` queued; `46497494424`, `46497494351`, `46497494388` in progress; `46497494512` pending; `46497494442` queued; `46497459473`, `46497459572`, `46497459556` in progress. Do not claim cancelled; current GitHub connector exposes no cancel-run action.
+4. Do not trigger any new broad workflow or mutate RTL/Python source until workflow fan-out/path filters have been inspected and a safe isolated CI approach is established. Avoid duplicate RTL groups 3.1/3.2/4; never restart cancelled run `45765362426`.
+5. Continue MM work with non-mutating design review first: audit WG>1 port-W return beat timing and `p_clk` dump synchronisation; inspect monitor reset and measurement-window semantics; compare the frozen raw-MM matrix and add legal positive controls/one-fault isolation only after validating each encoding.
+6. Do not change production RTL with the guard until MM-01 through MM-04 gates are formally satisfied. Keep manufacturer handoff marked **NOT READY** until all required verification and physical/board evidence exists.
+
+### Latest validated MM evidence
+
+- Run `46497527319`, exact SHA `77e95ba5aae836e8f73a99bd3d62788ff2a75a21`: **1 passed, 5 failed**, 52.26 s. Verilator 5.032 compiled instrumented RTL; all five malformed raw-MM simulations ran; MMGUARD and MMGUARDW records were parsed for WG=1.
+- All five malformed instructions caused MXU start/release. Four also caused accepted memory request(s) and granted TMEM write lanes: PAIR+int8 (1 lane), RMAX M>MCOLS (10 lanes), ASCALE M>MCOLS (5 lanes), RSC+NVFP4 (1 lane). Zero-N caused start/release only. ACT/LDA write counters were zero. WG=1 means grouped port-W request/return path is not verified.
+- This is pre-guard evidence of reject-before-dispatch violations, not a post-guard pass.
+- Artifact `15414034710`; run URL https://github.com/shamiursunny/openTPU/actions/runs/46497527319.
+- Implementation details and caveats are in `docs/sunnyone/MM_PRE_DISPATCH_GUARD_MM02_MONITOR_IMPLEMENTATION_2026-12-01.md`.
+
+### Project invariants
+
+- Repo: `shamiursunny/openTPU`; feature branch only.
+- Never modify protected `main`.
+- No invented test, benchmark, FPGA, silicon, physical timing, power, thermal or manufacturer claims.
+- User wants GitHub Actions used for automated tests where safely supported; however, frozen MM workflow policy says manual-only dispatch while current MM workflow has a narrowly scoped push trigger. Resolve this conflict explicitly and document it; do not claim both policies are simultaneously met.
+- Keep updates concise and evidence-based; preserve run IDs, SHAs, artifact IDs, and exact outcomes in docs.
