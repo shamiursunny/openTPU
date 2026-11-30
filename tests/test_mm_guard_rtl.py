@@ -45,8 +45,18 @@ def assert_rejected_before_dispatch(cfg, ins):
         [np.zeros(1 << 20, dtype=np.uint8)],
         max_cycles=100_000,
         error_ok=True,
+        plusargs=["+mmguard"],
     )
-    assert stats["error"] is True
+    assert len(stats["mm_guard"]) == cfg.S, f"MMGUARD monitor missing: {stats}"
+    assert len(stats["mm_guard_w"]) == cfg.S, f"MMGUARDW monitor missing: {stats}"
+    guard = stats["mm_guard"][0]
+    returned = stats["mm_guard_w"][0]
+    effects = {key: guard[key] for key in (
+        "start", "release", "a_accepts", "b_accepts", "w_accepts",
+        "tmem_lanes", "act_lanes", "act_scale", "lda_lanes", "lda_scale")}
+    effects["p_we_beats"] = returned["p_we_beats"]
+    assert not any(effects.values()), f"malformed MM caused observable side effects: {effects}"
+    assert stats["error"] is True, f"malformed MM was not rejected: {stats}"
     assert stats["instructions"] == [0]
 
 
