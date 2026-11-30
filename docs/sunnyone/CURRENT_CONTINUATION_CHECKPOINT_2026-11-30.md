@@ -108,3 +108,21 @@ Obtain a real checkout of this feature branch in an execution environment with P
 - No tests were run and no RTL, testbench or workflow implementation was changed in this refresh. This is a documentation-only continuity update and does not increase engineering completion.
 - Preserve exclusions: no rerun of RTL groups 3.1/3.2/4 solely for reassurance; do not restart cancelled run `45765362426`; do not edit production MM guard RTL before MM-01 through MM-04 are satisfied; no paid expenditure.
 - Manufacturer handoff remains **NOT READY**. Overall project completion percentage remains unassigned; MM sequence is **0/7 (0%)**.
+
+
+## User directive — GitHub Actions automation preference (2026-11-30)
+
+The user explicitly requests that the remaining engineering tests be automated through GitHub Actions workflows, with the assistant doing the repository/workflow work wherever the connected capabilities permit. Treat this as a standing project requirement for future continuation.
+
+Implementation requirements:
+- Build a safe, isolated, sequential CI path for remaining test groups, with exact source-SHA assertions, pinned tool versions, deterministic test selection, clear job dependencies, timeouts, concurrency control, and always-uploaded logs/traces/reports.
+- Automate MM-01 through MM-07 in the frozen dependency order; do not bypass the authorised pre-guard baseline gate before production MM guard RTL changes.
+- Prefer workflow automation for compilation, lint, unit/RTL tests, focused verification, and justified regression. Preserve exact-SHA evidence and publish a concise completion summary/artifacts.
+- Do not rerun historical RTL groups 3.1/3.2/4 solely for reassurance; do not restart cancelled run 45765362426; do not rerun successful harness run 46132183828 solely for reassurance.
+- Do not trigger the existing broad RTL workflows accidentally. Inspect trigger path fan-out before every workflow/source commit.
+- Keep protected `main` untouched; work only on the named feature branch. No paid spend or hardware actions without explicit approval.
+- Automation must not mark a task complete merely because a workflow file exists. Completion requires a successful run against the exact intended SHA and reviewed logs/artifacts.
+- The connected GitHub tool surface inspected on this date exposes repository file/commit operations and workflow-run inspection/retry operations, but no `workflow_dispatch` or general workflow-dispatch action. Do not claim a manual-only workflow was dispatched. If a dedicated push-triggered MM workflow is selected as the practical route, first document and review the deviation from the frozen manual-only trigger contract, ensure it cannot invoke excluded broad suites, and assert the exact tested SHA in-job.
+- Continue to report the execution/dispatch limitation accurately until a supported dispatch path or safe trigger route is actually implemented and verified.
+
+No tests or workflow runs were started by recording this directive. This is a user requirement/continuity update, not engineering completion. MM release remains 0/7; manufacturer handoff remains NOT READY.
