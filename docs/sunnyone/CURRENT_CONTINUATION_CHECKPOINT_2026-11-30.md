@@ -171,3 +171,56 @@ The frozen workflow contract specifies manual-only `workflow_dispatch`. To enabl
 - Do not begin MM-05 or edit `rtl/seq/otpu_seq.sv` / `rtl/top/otpu_slice.sv` until the raw-word matrix, side-effect monitor, workflow contract and authorised pre-guard baseline gates are reviewed and satisfied.
 - Next: inspect the run artifact and exact current source; expand one-fault-at-a-time raw-word cases against the frozen matrix; implement simulation-only cycle-level side-effect observability (including grouped port-W return beats in their own clock domain); resolve manual-only versus scoped push-trigger policy; then obtain/record the authorised exact-SHA baseline before production RTL work.
 - Manufacturer handoff remains **NOT READY**. No FPGA, board, silicon, power, thermal, physical timing or manufacturer qualification is implied by this software run.
+
+
+## Continuation update — 2026-12-01 MM-02 monitor first run
+
+Live feature branch HEAD before this checkpoint update: `4cfb4559321d273f5d42636d5d29e6e7259f08c6`. Protected `main`: `d84db55712aba0d40811d7762cb052f05d55b7e5`. Live comparison before this save: **1,329 ahead / 0 behind**. No main-branch write.
+
+### New implementation files
+
+- `rtl/top/otpu_slice.sv`: added `ifndef SYNTHESIS` monitor enabled by `+mmguard`. It counts MXU start/release, accepted A/B/W requests, granted MXU TMEM write lanes, ACT/ACT-scale and LDA/LDA-scale writes, and port-W return beats in a separate `p_clk` process.
+- `opentpu/rtlsim.py`: parses versioned `MMGUARD` and `MMGUARDW` records into `stats["mm_guard"]` and `stats["mm_guard_w"]`.
+- `tests/test_mm_guard_rtl.py`: now enables `+mmguard`, requires both records, and asserts zero monitored side effects for malformed MM cases.
+- `docs/sunnyone/MM_PRE_DISPATCH_GUARD_MM02_MONITOR_IMPLEMENTATION_2026-12-01.md`: records design, evidence, limitations and CI trigger incident.
+
+### Exact-SHA run and evidence
+
+Run `46497527319`, exact source SHA `77e95ba5aae836e8f73a99bd3d62788ff2a75a21`, completed **failure**: **1 passed, 5 failed in 52.26 seconds**. Verilator 5.032 compiled the instrumented RTL; all five raw-MM simulations ran. Both structured monitor records were emitted and parsed in the WG=1 configuration.
+
+The five malformed cases all failed the zero-side-effect assertion:
+- zero N: MXU start=1, release=1 (no A/B/TMEM/ACT writes).
+- PAIR+int8: start=1, release=1, B accepted=1, TMEM write lanes=1.
+- RMAX with M>MCOLS at WG=1: start=1, release=1, A accepted=1, B accepted=1, TMEM write lanes=10.
+- ASCALE with M>MCOLS at WG=1: start=1, release=1, B accepted=1, TMEM write lanes=5.
+- RSC+NVFP4: start=1, release=1, A accepted=1, B accepted=1, TMEM write lanes=1.
+
+ACT and LDA data/scale write counters were zero for all five. Grouped port-W request/return counters were zero, but WG=1 means the grouped port-W path has **not** been tested. This is pre-guard baseline evidence of dispatch and, in four cases, accepted memory/TMEM side effects; it is not a guard pass.
+
+Run URL: https://github.com/shamiursunny/openTPU/actions/runs/46497527319  
+Artifact ID: `15414034710`; artifact URL: https://github.com/shamiursunny/openTPU/actions/runs/46497527319/artifacts/15414034710
+
+### CI fan-out incident — must be resolved before further source edits
+
+The monitor change to `rtl/top/otpu_slice.sv` triggered existing workflows at SHA `99f09474f946946620b35add585a3e6b08061bb8`. The parser change to `opentpu/rtlsim.py` triggered another broad fan-out at SHA `e6d4ce4426d330417163d478f11c18a5a17591da`. This was unintended and violated the project's no-duplicate / serial CI objective.
+
+At the latest status check, the following unrelated workflows remained queued, pending or in progress:
+- SHA `99f09474...`: runs `46497459473` (ASIC config), `46497459572` (reset audit), `46497459556` (board functional), `46497459641` (FSUM guard), `46497459674` (experimental TMEM).
+- SHA `e6d4ce44...`: runs `46497494350` (RTL subsystems), `46497494351` (RTL tail), `46497494388` (AXI-Lite isolation), `46497494424` (Qwen RTL), `46497494442` (software core), `46497494512` (board functional).
+Some sibling runs at these SHAs had already completed, been skipped or been cancelled by repository-side logic. The available GitHub connector exposes no cancel-run action; the assistant did not cancel these runs and cannot claim they were stopped. The latest isolated MM workflow run `46497527319` also completed failure, as detailed above.
+
+**Freeze further RTL/Python source commits until the workflow trigger fan-out is inspected and contained.** Do not deliberately start more broad regressions. Do not rerun RTL groups 3.1/3.2/4 merely to reconfirm prior passes; do not restart cancelled run `45765362426`.
+
+### Updated MM gate status
+
+- MM-01: raw-word test file exists; initial encoding test passes. The five malformed cases correctly expose pre-guard failures, so MM-01 remains OPEN pending full matrix, positive controls, sentinel and one-fault isolation.
+- MM-02: initial monitor/parser implemented and compiled; basic WG=1 records verified. Still OPEN pending WG>1 port-W request/return proof, measurement-window/reset qualification, and stronger monitor validation.
+- MM-03: workflow trigger still deviates from frozen manual-only requirement; reconcile explicitly.
+- MM-04: preliminary baseline evidence exists but is not authorised/formally closed.
+- MM-05: production guard RTL must remain unchanged until MM-01..MM-04 gates are satisfied.
+- MM-06/MM-07: blocked.
+- Overall MM sequence remains **0/7 complete**.
+
+### Next safe action
+
+Do not modify production RTL or `opentpu/rtlsim.py` again until the current workflow fan-out is understood and a safe isolated CI mechanism is agreed. Continue with non-mutating source/design review of the WG>1 port-W return timing, monitor reset/measurement window, and frozen MM matrix. Then prepare a controlled change plan that avoids accidental broad workflow triggers. Manufacturer handoff remains **NOT READY**; no FPGA, board, silicon, physical timing, power, thermal or manufacturer qualification is implied.
