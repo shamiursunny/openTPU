@@ -75,3 +75,23 @@ Manufacturer handoff: **NOT READY**. Outstanding gates include MM guard, lint/wi
 ## Next action
 
 Start with MM-01/MM-02/MM-03 only when a repository checkout and supported simulator/test tools are available. Record exact source SHA and actual test output. If execution access is still absent, report that blocker accurately and do not make speculative source edits. Keep the user informed with concise, evidence-based progress and avoid repeating completed audits.
+
+## Saved continuation state — 2026-11-30 (latest session)
+
+Live branch HEAD at the start of this save: `600edfc929eff3887f26ac1b50a6403b5bea5e7c` (commit message: `docs: save current SUNNYONE continuation checkpoint`). Live comparison against protected main `d84db55712aba0d40811d7762cb052f05d55b7e5`: **1,307 ahead / 0 behind**. The main branch remains untouched. The documentation save commits will advance only the feature branch; re-resolve HEAD after this save.
+
+### Latest session outcome
+
+- Reconfirmed repository and feature branch identity.
+- Reconfirmed no branch-scoped Actions runs were queued or in progress during the live audit.
+- Reconfirmed historical harness run `46132183828`: **47/47 passed** at exact source SHA `3cc1ec1d0aaee797022cc355e68e8451a13c4e6b`. This is not current-HEAD or MM guard evidence; do not rerun merely to reconfirm.
+- Re-examined the MM guard contract and identified key required cases: PAIR+W8 rejection; WG=1 RMAX/ASCALE with `M > MCOLS`; grouped port-W requests/returned beats must be monitored alongside other side effects.
+- No RTL, tests, or workflows were changed; no tests were run; no engineering task was closed in this session.
+
+### Execution access blocker (reconfirmed)
+
+This session has no checked-out repository and no local Verilator installation. The GitHub connection can inspect and edit files, but the available tool surface has no workflow-dispatch operation. A direct checkout attempt failed because this execution environment could not resolve GitHub. Therefore MM-01/MM-02/MM-03 cannot be implemented and validated safely here; MM-04 cannot be dispatched. Do not make uncompiled RTL changes or claim a workflow ran.
+
+### Exact next step
+
+Obtain a real checkout of this feature branch in an execution environment with Python/pytest and Verilator. Then implement/review MM-01 raw-word tests, MM-02 simulation-only side-effect monitor/parser, and MM-03 manual-only exact-SHA workflow. Obtain the authorised exact-SHA baseline before any production guard RTL change. Keep MM release sequence at **0/7** until evidence closes each gate. Do not rerun excluded RTL groups 3.1/3.2/4 or cancelled run `45765362426`. Manufacturer handoff remains **NOT READY**.
