@@ -1,0 +1,87 @@
+name: SUNNYONE MM-01 raw-word guard tests
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch or commit to test
+        required: true
+        default: sunnyone/commercial-profitability-architecture-2026-11-23
+        type: string
+      expected_sha:
+        description: Exact 40-character commit SHA that must be checked out
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sunnyone-mm-01-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  mm-01-raw-word-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Validate requested SHA
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: |
+          set -euo pipefail
+          [[ "${EXPECTED_SHA}" =~ ^[0-9a-f]{40}$ ]] || {
+            echo "expected_sha must be a full 40-character lowercase commit SHA" >&2
+            exit 1
+          }
+
+      - name: Check out requested revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Assert exact source revision
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: |
+          set -euo pipefail
+          ACTUAL_SHA="$(git rev-parse HEAD)"
+          echo "Expected SHA: ${EXPECTED_SHA}"
+          echo "Actual SHA:   ${ACTUAL_SHA}"
+          test "${ACTUAL_SHA}" = "${EXPECTED_SHA}"
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Verilator
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y verilator
+          verilator --version | tee /tmp/mm-01-verilator-version.txt
+          grep -F '5.032' /tmp/mm-01-verilator-version.txt
+
+      - name: Install project and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest
+          python -m pip install -e .
+
+      - name: Run MM-01 raw eight-word tests
+        shell: bash
+        run: |
+          set -o pipefail
+          pytest -vv -ra tests/test_mm_guard_rtl.py 2>&1 | tee /tmp/mm-01-raw-word-tests.log
+
+      - name: Archive MM-01 evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sunnyone-mm-01-${{ github.sha }}
+          path: |
+            /tmp/mm-01-raw-word-tests.log
+            /tmp/mm-01-verilator-version.txt
+          if-no-files-found: warn
