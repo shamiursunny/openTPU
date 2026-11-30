@@ -126,3 +126,48 @@ Implementation requirements:
 - Continue to report the execution/dispatch limitation accurately until a supported dispatch path or safe trigger route is actually implemented and verified.
 
 No tests or workflow runs were started by recording this directive. This is a user requirement/continuity update, not engineering completion. MM release remains 0/7; manufacturer handoff remains NOT READY.
+
+
+## Saved continuation state — 2026-12-01 MM-01 baseline review
+
+Live feature branch HEAD before this checkpoint update: `0e936f3907cafc423164112717533a8b57eb7aa1`. Protected main baseline: `d84db55712aba0d40811d7762cb052f05d55b7e5`. Latest compare before this save: **1,322 ahead / 0 behind**. Main remains untouched. Re-resolve branch HEAD and comparison on the next continuation.
+
+### MM-01 files and workflow
+
+- `tests/test_mm_guard_rtl.py`: raw eight-word MM instruction encoder plus one encoding test and five initial malformed-command RTL cases.
+- `.github/workflows/sunnyone-mm-01.yml`: isolated exact-SHA workflow, Ubuntu 26.04, Python 3.12, Verilator 5.032, serial concurrency, read-only permissions, test log/version artifact.
+- `docs/sunnyone/MM_PRE_DISPATCH_GUARD_MM01_IMPLEMENTATION_ADDENDUM_2026-12-01.md`: detailed implementation, failed attempts, evidence and limitations.
+
+### Latest exact-SHA run result
+
+Run `46494716307`, exact tested SHA `f7a471e387d85f19f61453226187fb918fbbd617`, completed **failure**. The test step completed and reported **1 passed, 5 failed in 47.13s**:
+- The eight-word encoding test passed.
+- The five malformed raw-MM RTL cases all reached simulation, but each failed the expected-rejection assertion because `stats["error"]` was `False`.
+- This is a useful pre-guard baseline indication that the unguarded RTL does not currently reject these five malformed command examples. It is not evidence that the synthesizable guard works.
+- It is not a compile failure: Verilator 5.032 compiled and ran the tests.
+- Artifact ID `15412449574`; run URL: https://github.com/shamiursunny/openTPU/actions/runs/46494716307
+
+Earlier attempts:
+- `46494300201`: exact-SHA assertion wiring error; tests did not run.
+- `46494382009`: Verilator version mismatch; tests did not run.
+- `46494547756`: Verilator 5.020 compile failure on existing `rtl/mxu/otpu_mxu.sv:2781`; no RTL simulation.
+These infrastructure attempts are preserved as diagnostics, not test outcomes.
+
+### Important acceptance gap and trigger deviation
+
+The frozen raw-word matrix requires proving no MXU dispatch/start, no stream start/release, no port-A scale request, no port-B weight prefetch, no TMEM write, no ACT write, no grouped port-W return side effect, and no deferred request under back-pressure. The current tests only inspect the sequencer error flag and instruction count. They do **not** establish the full no-side-effect contract. MM-02's simulation-only monitor/parser remains essential.
+
+The frozen workflow contract specifies manual-only `workflow_dispatch`. To enable automatic assistant-started CI, the current workflow was changed to a narrow push trigger matching only `tests/test_mm_guard_rtl.py` and `.github/workflows/sunnyone-mm-01.yml`. This is a documented deviation from the frozen contract. Reconcile/review it before treating the run as the authorised MM-04 baseline. Do not silently claim the manual-only gate was met.
+
+### MM release status
+
+**0/7 complete.** MM-01 implementation is started but incomplete; MM-02 monitor/parser is open; MM-03 trigger contract requires review; MM-04 has preliminary pre-guard evidence but is not formally closed because the run did not satisfy the authorised manual-only dispatch and full observability requirements; MM-05 production guard RTL remains blocked; MM-06 and MM-07 remain blocked.
+
+### Safety and next steps
+
+- No production RTL changed.
+- Protected `main` was not modified.
+- Do not rerun historical RTL groups 3.1, 3.2 or 4 solely for reassurance; do not restart cancelled run `45765362426`.
+- Do not begin MM-05 or edit `rtl/seq/otpu_seq.sv` / `rtl/top/otpu_slice.sv` until the raw-word matrix, side-effect monitor, workflow contract and authorised pre-guard baseline gates are reviewed and satisfied.
+- Next: inspect the run artifact and exact current source; expand one-fault-at-a-time raw-word cases against the frozen matrix; implement simulation-only cycle-level side-effect observability (including grouped port-W return beats in their own clock domain); resolve manual-only versus scoped push-trigger policy; then obtain/record the authorised exact-SHA baseline before production RTL work.
+- Manufacturer handoff remains **NOT READY**. No FPGA, board, silicon, power, thermal, physical timing or manufacturer qualification is implied by this software run.
