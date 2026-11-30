@@ -602,6 +602,17 @@ def _run(cfg, programs: list, images: list, dram_lat: int = 8, max_cycles: int =
     stats["act_reads"] = [dict(zip(("cyc", "rd", "pop", "use", "cols", "any"), map(int, m)))
                           for m in re.findall(r"MXACT s\d+ cyc=(\d+) rd=(\d+) pop=(\d+) "
                                               r"use=(\d+) cols=(\d+) any=(\d+)", out)]
+    # simulation-only MM pre-dispatch guard side-effect monitor (+mmguard). MMGUARDW
+    # is emitted in p_clk's domain and parsed separately from the core-clock MMGUARD record.
+    stats["mm_guard"] = [dict(zip(
+        ("slice", "version", "start", "release", "a_accepts", "b_accepts", "w_accepts",
+         "tmem_lanes", "act_lanes", "act_scale", "lda_lanes", "lda_scale"),
+        map(int, m))) for m in re.findall(
+            r"MMGUARD s(\d+) v=(\d+) start=(\d+) release=(\d+) a=(\d+) b=(\d+) "
+            r"w=(\d+) tmem_lanes=(\d+) act_lanes=(\d+) act_scale=(\d+) "
+            r"lda_lanes=(\d+) lda_scale=(\d+)", out)]
+    stats["mm_guard_w"] = [dict(zip(("slice", "version", "p_we_beats"), map(int, m)))
+                           for m in re.findall(r"MMGUARDW s(\d+) v=(\d+) p_we_beats=(\d+)", out)]
     # per slice, the instruction cache's lines and prefetch, its fills (demand, prefetch) and
     # the cycles the sequencer waited for a line (otpu_seq ICACHE)
     stats["icache"] = [dict(zip(("lines", "pf", "fills", "demand", "prefetch", "stall"),
