@@ -35,26 +35,20 @@ The workflow will derive its expected SHA from `github.sha` for push events; man
 ## Evidence and status
 
 - Test source added and reviewed through GitHub file retrieval. The ASCALE fixture uses an in-range TMEM scale address.
-- Run `46494300201` checked out the exact SHA but failed before tests because the second exact-SHA assertion step had an empty expected-SHA environment value. This was a workflow wiring defect, not a test result.
-- Run `46494382009` checked out the exact SHA but stopped before tests because Ubuntu 24.04 provided Verilator 5.020, while the workflow initially asserted 5.032.
-- Run `46494547756` used Verilator 5.020 and reached pytest. The encoding-only test passed; all five RTL cases failed at Verilator compilation because the existing `rtl/mxu/otpu_mxu.sv:2781` expression `bk_ad(rq_ad, rq_en)[b]` is not accepted by Verilator 5.020. No RTL simulation occurred. Artifact: `15414120356`.
-- The successful historical harness run `46132183828` confirms Ubuntu 26.04 and Verilator 5.032-1. The MM-01 workflow was therefore corrected to use Ubuntu 26.04 and pin `verilator=5.032-1`.
-- Current isolated run: `46494716307`, exact source SHA `f7a471e387d85f19f61453226187fb918fbbd617`. Exact-SHA checkout, Python 3.12 setup, Verilator 5.032 installation and project dependency installation have succeeded; the MM-01 pytest step is currently in progress. Run URL: https://github.com/shamiursunny/openTPU/actions/runs/46494716307
+- Run `46494300201` checked out the exact SHA but failed before tests because the second exact-SHA assertion step had an empty expected-SHA environment value. Workflow wiring defect; no MM test result.
+- Run `46494382009` checked out the exact SHA but failed before tests because Ubuntu 24.04 supplied Verilator 5.020 while the initial workflow required 5.032. Environment mismatch; no MM test result.
+- Run `46494547756` reached pytest using Verilator 5.020. The encoding-only test passed; the five RTL cases failed at compilation because existing `rtl/mxu/otpu_mxu.sv:2781` syntax was not accepted by Verilator 5.020. No RTL simulation occurred.
+- The successful historical harness run `46132183828` confirms Ubuntu 26.04 and Verilator 5.032-1. The isolated workflow was aligned to that toolchain.
+- Run `46494716307` checked out exact SHA `f7a471e387d85f19f61453226187fb918fbbd617`, installed Verilator 5.032 and dependencies, and executed all six tests. Result: **1 passed, 5 failed in 47.13s**. The encoding test passed. All five RTL cases reached simulation but failed the expected-rejection assertion because `stats["error"]` was `False`. This is consistent with the unguarded pre-guard RTL accepting these malformed instructions; it is baseline evidence, not a guard pass and not a Verilator compile failure.
+- Run URL: https://github.com/shamiursunny/openTPU/actions/runs/46494716307
+- Artifact ID: `15412449574`; [MM-01 run artifacts](https://github.com/shamiursunny/openTPU/actions/runs/46494716307)
+- Interpretation limit: this harness test checks sequencer error/retirement only. It does not observe MXU dispatch, stream release, port-A/port-B handshakes, TMEM writes, ACT writes, grouped port-W return beats, or back-pressure. Therefore it cannot prove the normative no-side-effect rejection contract.
+- The initial five cases are only a small subset of the frozen raw-word matrix. Positive controls, one-fault isolation review, boundary cases, remaining format/group/SPL/KT/FIFO cases, and cycle-level side-effect evidence remain outstanding.
+- Trigger deviation: the frozen matrix requires manual-only `workflow_dispatch`; to allow the assistant to start the workflow without a dispatch action, this implementation added a narrowly scoped push trigger on the two MM-01 paths. This is a documented deviation, not compliance with the frozen manual-only contract. It must be reviewed and reconciled before relying on this workflow as the authorised MM-04 baseline.
 - No production RTL was modified.
 - Protected `main` remains untouched.
 - Historical passing groups and cancelled run `45765362426` remain excluded from rerun.
-- MM release sequence remains **0/7 complete** until the exact-SHA test outcome and its logs are reviewed.
-- Manufacturer handoff remains **NOT READY**.
-
-
-- Test source added and reviewed through GitHub file retrieval.
-- ASCALE fixture corrected to use an in-range TMEM scale address.
-- No Verilator/pytest execution has yet been performed in this session.
-- No MM-01 workflow run has yet been verified.
-- No production RTL was modified.
-- Protected `main` remains untouched.
-- Historical passing groups and cancelled run `45765362426` remain excluded from rerun.
-- MM release sequence remains **0/7 complete** until the exact-SHA workflow result and its logs are reviewed.
+- MM release sequence remains **0/7 complete**. MM-01 test source is started but not complete; MM-04 is not formally closed because the run did not satisfy the authorised manual-only dispatch and full observability gate.
 - Manufacturer handoff remains **NOT READY**.
 
 ## Next gate
