@@ -302,3 +302,14 @@ Authoritative addendum: `docs/sunnyone/CONTINUATION_ADDENDUM_2026-12-01_MM01_WOR
 Source was fetched back and checked. No Actions run was dispatched; the connected GitHub tools still do not expose dispatch/cancel. This is not a test pass and does not close MM-04. No RTL was changed and no tests were run in this continuation.
 
 Next: expand MM-01 positive/negative matrix and sentinel; validate MM-02 WG>1, reset window and back-pressure; obtain an authorised exact-SHA dispatch and inspect full run evidence before MM-04 closure. Do not touch synthesizable guard RTL before the implementation gates. Preserve historical RTL groups 3.1/3.2/4 and cancelled run 45765362426. Manufacturer handoff remains **NOT READY**.
+
+
+## Continuation save — 2026-12-01 documentation consistency pass
+
+Additional commits on the feature branch:
+- MM-01 historical addendum corrected to mark its earlier push-trigger description as superseded: `bcfd869d4c48c5b6e7f6aa6916ce1fbb78ccfb7e`.
+- Frozen raw-word matrix status corrected to reflect the partial test module rather than incorrectly saying no tests exist: `a1fe2f0d2ae8584bc9c320189a6acf9212cb4bda`.
+
+This was a documentation-only consistency pass. No RTL or test source changed; no tests or workflows were run. The matrix is only partially implemented: one encoding test and five malformed-command tests exist. Positive controls, complete one-fault matrix, state-changing sentinel, back-pressure cases and WG>1 port-W validation remain outstanding. Exact DRAM aperture validation remains blocked on interface/parameter propagation.
+
+The manual-only MM-01 workflow correction remains source-verified but undispatched. The available GitHub tools still do not expose workflow dispatch. MM-04 is not closed. No synthesizable guard RTL is authorised yet. Protected main remains untouched; historical RTL groups 3.1/3.2/4 and cancelled run 45765362426 remain excluded. Manufacturer handoff remains **NOT READY**.
