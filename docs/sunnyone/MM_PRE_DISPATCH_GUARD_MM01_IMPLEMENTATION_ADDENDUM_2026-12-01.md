@@ -54,3 +54,14 @@ The workflow will derive its expected SHA from `github.sha` for push events; man
 ## Next gate
 
 Run the isolated MM-01 workflow automatically from the workflow-file update, inspect its exact-SHA job log and test outcomes, then correct any test-fixture issues before expanding the raw-word matrix. A failing pre-guard result is expected to be useful baseline evidence; it is not a successful MM-01 verification result.
+
+
+## Superseding workflow-policy correction — 2026-12-01
+
+The historical “Trigger decision” and “Next gate” above describe the initial implementation state and are superseded by the later correction recorded in `docs/sunnyone/CONTINUATION_ADDENDUM_2026-12-01_MM01_WORKFLOW_MANUAL_ONLY.md`.
+
+The live `.github/workflows/sunnyone-mm-01.yml` now has **workflow_dispatch only**. The narrow push trigger described earlier has been removed. Manual dispatch requires an explicit ref and expected SHA, and the workflow asserts that the checked-out commit equals that SHA. This restores the frozen manual-only trigger policy at source level.
+
+No workflow run was started by that correction. The available connected GitHub tools in this session do not expose workflow dispatch. Consequently, an authorised manual dispatch and evidence review remain necessary; the earlier run `46497527319` remains historical pre-guard evidence, not a formally authorised MM-04 closure.
+
+The test file remains an incomplete initial batch: one encoding test and five negative RTL cases. Positive controls and the remaining frozen matrix are not complete. No production RTL guard is implemented. MM release sequence remains 0/7 complete; manufacturer handoff remains **NOT READY**.
