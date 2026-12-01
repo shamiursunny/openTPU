@@ -285,3 +285,20 @@ Authoritative latest addendum: `docs/sunnyone/CONTINUATION_ADDENDUM_2026-12-01_M
 4. Only after MM-01..MM-04 are satisfied, implement the parameterised widened-arithmetic R-stage guard and run the focused negative/positive suite.
 5. Preserve all exclusions: no write to main, no restart of cancelled run `45765362426`, no reassurance reruns of RTL groups 3.1/3.2/4, no PPA retry or unapproved spend.
 6. Manufacturer handoff remains **NOT READY**.
+
+
+## Continuation save — 2026-12-01 MM-01 workflow policy correction
+
+Authoritative addendum: `docs/sunnyone/CONTINUATION_ADDENDUM_2026-12-01_MM01_WORKFLOW_MANUAL_ONLY.md`.
+
+- Updated `.github/workflows/sunnyone-mm-01.yml` to use `workflow_dispatch` only; removed the ordinary feature-branch push trigger.
+- The manual workflow requires an explicit ref and full 40-character expected SHA, validates the SHA format, checks out the requested ref and asserts the actual checked-out SHA matches.
+- Workflow change commit: `ace0ba602dbb68f2c549a8edda86c85cb0b0b92d`.
+- Workflow file blob: `a0ace4f5524438230c1aa266a2f52830cec36c84`.
+- Follow-on addendum commit: `d557ed266238f0dd838453d2eb8a12dbedded776`.
+- Live branch comparison after the workflow change: 1,335 ahead / 0 behind protected main.
+- Main remains untouched at `d84db55712aba0d40811d7762cb052f05d55b7e5`.
+
+Source was fetched back and checked. No Actions run was dispatched; the connected GitHub tools still do not expose dispatch/cancel. This is not a test pass and does not close MM-04. No RTL was changed and no tests were run in this continuation.
+
+Next: expand MM-01 positive/negative matrix and sentinel; validate MM-02 WG>1, reset window and back-pressure; obtain an authorised exact-SHA dispatch and inspect full run evidence before MM-04 closure. Do not touch synthesizable guard RTL before the implementation gates. Preserve historical RTL groups 3.1/3.2/4 and cancelled run 45765362426. Manufacturer handoff remains **NOT READY**.
