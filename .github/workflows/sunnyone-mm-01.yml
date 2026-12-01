@@ -1,21 +1,16 @@
 name: SUNNYONE MM-01 raw-word guard tests
 
+# Manual-only by contract: do not fan out MM work from ordinary feature-branch pushes.
 on:
-  push:
-    branches:
-      - sunnyone/commercial-profitability-architecture-2026-11-23
-    paths:
-      - 'tests/test_mm_guard_rtl.py'
-      - '.github/workflows/sunnyone-mm-01.yml'
   workflow_dispatch:
     inputs:
       ref:
-        description: Branch or commit to test
+        description: Branch or commit to test; the SHA assertion below is authoritative
         required: true
         default: sunnyone/commercial-profitability-architecture-2026-11-23
         type: string
       expected_sha:
-        description: Exact 40-character commit SHA that must be checked out
+        description: Exact 40-character lowercase commit SHA that must be checked out
         required: true
         type: string
 
@@ -23,7 +18,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: sunnyone-mm-01-${{ github.ref }}
+  group: sunnyone-mm-01-${{ github.workflow }}-${{ inputs.expected_sha }}
   cancel-in-progress: false
 
 jobs:
@@ -34,7 +29,7 @@ jobs:
       - name: Validate requested SHA
         shell: bash
         env:
-          EXPECTED_SHA: ${{ inputs.expected_sha || github.sha }}
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
         run: |
           set -euo pipefail
           [[ "${EXPECTED_SHA}" =~ ^[0-9a-f]{40}$ ]] || {
@@ -45,12 +40,12 @@ jobs:
       - name: Check out requested revision
         uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.ref || github.sha }}
+          ref: ${{ inputs.ref }}
 
       - name: Assert exact source revision
         shell: bash
         env:
-          EXPECTED_SHA: ${{ inputs.expected_sha || github.sha }}
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
         run: |
           set -euo pipefail
           ACTUAL_SHA="$(git rev-parse HEAD)"
@@ -86,7 +81,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: sunnyone-mm-01-${{ github.sha }}
+          name: sunnyone-mm-01-${{ inputs.expected_sha }}
           path: |
             /tmp/mm-01-raw-word-tests.log
             /tmp/mm-01-verilator-version.txt
