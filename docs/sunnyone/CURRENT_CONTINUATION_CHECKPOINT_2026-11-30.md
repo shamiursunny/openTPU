@@ -257,3 +257,31 @@ When the user opens a new chat and types **“continue and complete the remainin
 - No invented test, benchmark, FPGA, silicon, physical timing, power, thermal or manufacturer claims.
 - User wants GitHub Actions used for automated tests where safely supported; however, frozen MM workflow policy says manual-only dispatch while current MM workflow has a narrowly scoped push trigger. Resolve this conflict explicitly and document it; do not claim both policies are simultaneously met.
 - Keep updates concise and evidence-based; preserve run IDs, SHAs, artifact IDs, and exact outcomes in docs.
+
+
+## Continuation save — 2026-12-01 MM baseline and monitor validation
+
+Authoritative latest addendum: `docs/sunnyone/CONTINUATION_ADDENDUM_2026-12-01_MM01_BASELINE_AND_MONITOR.md`.
+
+- Feature branch HEAD before this checkpoint save: `74e3d971b93b8b4559058599923022ef682b60df`.
+- Tracker update commit: `74e3d971b93b8b4559058599923022ef682b60df`.
+- Tracker blob after update: `bd7d23856346488ceed6aa3de4c527bca0eb5c03`.
+- New MM continuation addendum blob: `d34205c840a42ecae60b01333dea84235d49a557`.
+- Protected main remains `d84db55712aba0d40811d7762cb052f05d55b7e5`; no main write. Re-resolve feature HEAD after this checkpoint commit.
+
+### Verified MM progress
+
+- MM-01 raw eight-word test source exists. Run `46497527319` at exact SHA `77e95ba5aae836e8f73a99bd3d62788ff2a75a21`: 1 passed, 5 failed in 52.26s. The five malformed cases all reached MXU start/release; four also caused accepted memory traffic and/or TMEM writes. This is pre-guard failure evidence. Artifact `15414034710`.
+- MM-02 monitor/parser is implemented. The same run compiled the simulation-only monitor and parsed one MMGUARD and one MMGUARDW record per slice in WG=1. WG>1 grouped port-W path and back-pressure/reset-window validation remain open.
+- Broad CI fan-out from the MM-02 source edits is terminal; outcomes included success, cancelled and skipped. See the authoritative addendum. Do not rerun those suites solely to reconfirm.
+- The MM workflow's push trigger remains a documented deviation from the normative manual-only workflow contract. Connected GitHub tools expose no dispatch or cancel-run operation; the push-triggered run is not an authorised MM-04 closure.
+- MM release sequence remains **0/7 formally complete**. Do not edit synthesizable guard RTL before MM-01..MM-04 gates are formally satisfied.
+
+### Exact next safe actions
+
+1. Continue non-mutating audit of the monitor's p_clk/core-clock dump timing, reset/measurement window and WG>1 port-W request/return path.
+2. Review the frozen raw-word matrix and design one-fault-at-a-time legal positive controls, boundary cases and a meaningful state sentinel; inspect workflow path filters before any source edit.
+3. Resolve manual-only versus push-trigger policy with a supported authorised execution path. Do not claim MM-04 complete from run 46497527319.
+4. Only after MM-01..MM-04 are satisfied, implement the parameterised widened-arithmetic R-stage guard and run the focused negative/positive suite.
+5. Preserve all exclusions: no write to main, no restart of cancelled run `45765362426`, no reassurance reruns of RTL groups 3.1/3.2/4, no PPA retry or unapproved spend.
+6. Manufacturer handoff remains **NOT READY**.
