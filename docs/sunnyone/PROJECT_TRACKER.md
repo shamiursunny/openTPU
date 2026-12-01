@@ -3699,3 +3699,15 @@ See `docs/sunnyone/CONTINUATION_ADDENDUM_2026-11-30_LIVE_AUDIT.md` and the refre
 - No RTL/test/workflow implementation changed and no tests ran. No new pass is claimed. The connected GitHub tool surface does not expose workflow dispatch; an authorised actor must run the pre-guard baseline at an exact SHA.
 - Main remains absolutely off-limits. Preserve prior passing evidence and do not rerun groups 3.1/3.2/4 solely for reassurance or restart cancelled run `45765362426`. Zero spend; no PPA retry or hardware purchase.
 - Manufacturer handoff remains **NOT READY**. Formal/SVA, CDC/RDC, lint closure, DFT, SRAM mapping, production interfaces, FPGA fit, physical signoff and manufacturer dossier remain open.
+
+
+## 175. 2026-12-01 — MM-01 baseline and MM-02 monitor validation
+
+See `docs/sunnyone/CONTINUATION_ADDENDUM_2026-12-01_MM01_BASELINE_AND_MONITOR.md`.
+
+- Live feature HEAD at audit: `42865732ebd8107057f44dd929376ac8b1b526b0`; protected main remains `d84db55712aba0d40811d7762cb052f05d55b7e5`; compare 1,331 ahead / 0 behind. A documentation-only addendum was subsequently committed on the feature branch.
+- MM-01 run `46497527319`, exact tested SHA `77e95ba5aae836e8f73a99bd3d62788ff2a75a21`: 1 passed, 5 failed in 52.26s using Python 3.12 / Verilator 5.032. The five malformed encodings reached MXU start/release; four also caused accepted memory requests and/or TMEM writes. This is pre-guard failure evidence, not a guard pass or authorised MM-04 closure. Artifact `15414034710`.
+- MM-02 simulation-only monitor/parser compiled and emitted parseable MMGUARD and MMGUARDW records; record cardinality passed for WG=1. WG>1 grouped port-W return timing, back-pressure and reset-window coverage remain open.
+- Broad workflow fan-out caused by touching `rtl/top/otpu_slice.sv` and `opentpu/rtlsim.py` is terminal. Preserve runs `46497459473` through the specifically listed fan-out IDs in the addendum; do not rerun them or excluded historical RTL groups.
+- The MM workflow still has a scoped push trigger despite the normative manual-only dispatch contract. Connected GitHub tools expose no dispatch or cancel-run action. Resolve this deviation; do not label the push-triggered run an authorised baseline.
+- MM release sequence remains 0/7 formally complete. No synthesizable MM guard was changed. Main remains untouched; cancelled run `45765362426` remains excluded; no spend or PPA retry. Manufacturer handoff remains **NOT READY**.
