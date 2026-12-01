@@ -4,7 +4,7 @@ Date: 2026-11-29 (Asia/Dhaka)
 Repository: `shamiursunny/openTPU`
 Working branch: `sunnyone/commercial-profitability-architecture-2026-11-23`
 Baseline contract: `MM_PRE_DISPATCH_GUARD_NORMATIVE_CONTRACT_2026-11-28.md`
-Status: test design frozen for review; tests not yet implemented or executed.
+Status: frozen test design; partial initial test implementation exists, but the matrix is incomplete and must not be treated as fully implemented or verified.
 
 ## 1. Purpose and acceptance rule
 
@@ -147,3 +147,12 @@ Then implement the synthesizable widened-arithmetic R-stage guard and rerun only
 - No PPA retry, hardware purchase, licence spend, fabrication, packaging or lab work without explicit authorisation.
 - No claim of FPGA fit, physical timing, power, thermal, yield, silicon or production readiness from this test matrix.
 - Manufacturer handoff remains NOT READY until all readiness-matrix gates are closed.
+
+
+## Implementation status correction — 2026-12-01
+
+A partial test module now exists at `tests/test_mm_guard_rtl.py`: it contains one raw encoding test and five malformed-command RTL cases. The initial cases have historical pre-guard execution evidence recorded in the MM-01/MM-02 implementation addenda. This is not the full matrix specified above.
+
+Still absent from the implemented test module are legal positive controls, meaningful state-changing sentinel verification, systematic one-fault boundary coverage across the listed families, back-pressure variation, and WG>1 grouped port-W validation. The exact-DRAM-aperture cases remain blocked on the target-correct parameter/interface decision described in section 3G.
+
+The dedicated MM-01 workflow was subsequently restored to manual-only `workflow_dispatch`; see `docs/sunnyone/CONTINUATION_ADDENDUM_2026-12-01_MM01_WORKFLOW_MANUAL_ONLY.md`. Source-level workflow correction does not constitute a dispatched run or MM-04 closure.
