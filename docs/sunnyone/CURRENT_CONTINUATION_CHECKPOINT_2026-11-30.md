@@ -367,3 +367,12 @@ Required correction: use an explicit measurement-start/stop or frozen-snapshot p
 MM-01 remains OPEN; MM-02 remains OPEN and is not qualified for post-guard zero-side-effect acceptance; MM-03 source exists but is undispatched; MM-04 is not formally closed; MM-05..07 remain blocked. MM sequence remains **0/7 formally complete**. Manufacturer handoff remains **NOT READY**.
 
 This continuation was a source/documentation audit only. No RTL, test or workflow source changed; no tests were run; no Actions run was started. Preserve historical test exclusions and do not modify production guard RTL before MM-01..MM-04 close.
+
+
+## Continuation correction — 2026-12-02 MM-02 reset-window finding narrowed
+
+The initial 2026-12-02 audit report overstated the counter-reset risk. Cross-file inspection established that ordinary sequencer instruction errors (`sq_err`) are separate from `srst`; `error = sq_err || to_err`, while `srst = rst || c_rst || to_err`. The sequencer's invalid-instruction path sets its own error/halted state and does not, by that path alone, assert `to_err`. The slice source describes `to_err` as the WAITW-timeout path. Therefore there is no evidence that the intended malformed-MM rejection clears the monitor counters. The earlier assertion that guard rejection necessarily triggers `to_err`, and the conclusion that the monitor's zero-side-effect result is invalid for that reason, are withdrawn.
+
+The active Verilator integration also connects `p_clk(clk)` in `rtl/top/otpu_top.sv`; `sim/verilator/tb_top.sv` drives `dump` on that same clock. No independent-clock CDC defect is demonstrated in the current MM test path. The board integration has a separate `p_clk` input and ties `dump` low in inspected slice instances; a future board-level monitor use would need separate treatment.
+
+Revised MM-02 open items: WG>1 grouped port-W request/return coverage; request attribution and measurement-window qualification; monitor self-test/coverage. Counter reset on external reset/chain reset/WAITW timeout is a conditional limitation, not a proven blocker for ordinary malformed-MM rejection. Do not redesign the monitor based solely on the disproven `sq_err`/`to_err` assumption. See the correction appended to `docs/sunnyone/MM02_MONITOR_RESET_WINDOW_AUDIT_2026-12-02.md`.
