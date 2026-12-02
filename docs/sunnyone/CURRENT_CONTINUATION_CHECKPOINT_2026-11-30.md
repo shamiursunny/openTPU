@@ -313,3 +313,32 @@ Additional commits on the feature branch:
 This was a documentation-only consistency pass. No RTL or test source changed; no tests or workflows were run. The matrix is only partially implemented: one encoding test and five malformed-command tests exist. Positive controls, complete one-fault matrix, state-changing sentinel, back-pressure cases and WG>1 port-W validation remain outstanding. Exact DRAM aperture validation remains blocked on interface/parameter propagation.
 
 The manual-only MM-01 workflow correction remains source-verified but undispatched. The available GitHub tools still do not expose workflow dispatch. MM-04 is not closed. No synthesizable guard RTL is authorised yet. Protected main remains untouched; historical RTL groups 3.1/3.2/4 and cancelled run 45765362426 remain excluded. Manufacturer handoff remains **NOT READY**.
+
+
+## Continuation save — 2026-12-02 MM-01 failure-log forensic review
+
+Live feature branch HEAD before this documentation-only save: `49e3646911ac339c08af0ec9de8a56b051628695`. Protected `main` remains off-limits. The current branch comparison is to be refreshed on the next continuation; no main-branch operation is authorised.
+
+### Exact run evidence recovered
+
+Run `46497527319`, workflow `SUNNYONE MM-01 raw-word guard tests`, exact tested SHA `77e95ba5aae836e8f73a99bd3d62788ff2a75a21`, job `142126318318`, failed at the pytest step. Job setup, exact-SHA assertion, checkout, Python 3.12, Verilator 5.032 installation, project/test dependency installation and artifact upload all succeeded. The actual RTL test step ran for 52.26 seconds and reported **1 passed, 5 failed**. Artifact `15414034710`; run URL https://github.com/shamiursunny/openTPU/actions/runs/46497527319.
+
+The full job log was fetched and independently reviewed. The five malformed-command failures are all the zero-side-effect assertion, not toolchain/compile errors:
+
+| Raw MM case | MXU start | release | A accepts | B accepts | TMEM lanes | ACT/LDA writes | p_we beats |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| zero N | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| PAIR + int8 | 1 | 1 | 0 | 1 | 1 | 0 | 0 |
+| RMAX, M > MCOLS, WG=1 | 1 | 1 | 1 | 1 | 10 | 0 | 0 |
+| ASCALE, M > MCOLS, WG=1 | 1 | 1 | 0 | 1 | 5 | 0 | 0 |
+| RSC + NVFP4 | 1 | 1 | 1 | 1 | 1 | 0 | 0 |
+
+Interpretation: **all five malformed instructions were dispatched to MXU start/release**. Four also caused accepted memory traffic and granted TMEM write lanes. No ACT/LDA write or grouped port-W return beat was counted in these tests. Because the configuration is WG=1, the grouped port-W path is untested, not proven safe. The zero-N case shows that dispatch itself violates the contract even without memory/TMEM effects.
+
+### Engineering conclusion
+
+This is a valuable unguarded/pre-guard failure baseline, not evidence of a working guard. Do not add synthesizable guard RTL on the strength of this run. The run does not close MM-01 because the matrix remains partial and has no legal positive controls, state-changing sentinel, complete one-fault coverage, back-pressure tests or WG>1 test. MM-02 is implemented only to initial WG=1 instrumentation; grouped W return timing, monitor measurement-window qualification and WG>1 remain open. MM-03 manual-only workflow source is present, but the connected tool surface has no workflow-dispatch action. MM-04 is therefore not formally authorised/closed.
+
+### Next safe action
+
+Continue non-mutating review of the exact test encodings and monitor measurement window, then expand the matrix and WG>1 monitor validation only after verifying the workflow path filters and avoiding broad CI fan-out. Do not rerun run `46497527319` merely to reproduce the failure. Do not rerun historical RTL groups 3.1/3.2/4 or restart cancelled run `45765362426`. No production RTL was changed and no tests were run during this documentation-only continuation. MM release remains **0/7 formally complete**; manufacturer handoff remains **NOT READY**.
