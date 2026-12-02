@@ -342,3 +342,28 @@ This is a valuable unguarded/pre-guard failure baseline, not evidence of a worki
 ### Next safe action
 
 Continue non-mutating review of the exact test encodings and monitor measurement window, then expand the matrix and WG>1 monitor validation only after verifying the workflow path filters and avoiding broad CI fan-out. Do not rerun run `46497527319` merely to reproduce the failure. Do not rerun historical RTL groups 3.1/3.2/4 or restart cancelled run `45765362426`. No production RTL was changed and no tests were run during this documentation-only continuation. MM release remains **0/7 formally complete**; manufacturer handoff remains **NOT READY**.
+
+
+## Continuation update — 2026-12-02 MM-02 reset-window audit
+
+Live feature branch HEAD before this documentation save: `6f71f72c2fb870ea384b65d8b97809b580c19448`. Protected main remains `d84db55712aba0d40811d7762cb052f05d55b7e5`; live compare: **1,341 ahead / 0 behind**. Main was not modified.
+
+### New blocking monitor finding
+
+Read-only inspection of `rtl/top/otpu_slice.sv` confirmed `srst = rst || c_rst || to_err`. Both the core-clock MMGUARD counters and the separate `p_clk` MMGUARDW counter clear whenever `srst` is asserted. Since malformed-command rejection is expected to assert `to_err`, the monitor can erase the pre-error activity that its counters are intended to preserve. A zero record after internal error/reset is therefore not yet a trustworthy proof of zero side effects. This is documented in `docs/sunnyone/MM02_MONITOR_RESET_WINDOW_AUDIT_2026-12-02.md`.
+
+Required correction: use an explicit measurement-start/stop or frozen-snapshot protocol independent of `to_err`/internal reset; keep the port-W counter in `p_clk` and coordinate its stable snapshot safely; qualify dump synchronisation; and add a self-test proving a counted event survives the DUT error/reset path.
+
+### Other audit results
+
+- The parser keeps MMGUARD and MMGUARDW in separate records/domains, which is appropriate.
+- All five existing malformed cases are WG=1; grouped port-W request/return behavior remains untested at WG>1.
+- The normative contract does not separately require a generic DMA-start counter. The earlier interim observation about a missing DMA/stream-start counter is withdrawn; it should not be treated as a verified defect.
+- The current instruction-count assertion still does not replace a state-changing sentinel.
+- The workflow source is manual-only, but no dispatch operation is exposed by the connected GitHub tools. No workflow was dispatched.
+
+### Current gates and activity
+
+MM-01 remains OPEN; MM-02 remains OPEN and is not qualified for post-guard zero-side-effect acceptance; MM-03 source exists but is undispatched; MM-04 is not formally closed; MM-05..07 remain blocked. MM sequence remains **0/7 formally complete**. Manufacturer handoff remains **NOT READY**.
+
+This continuation was a source/documentation audit only. No RTL, test or workflow source changed; no tests were run; no Actions run was started. Preserve historical test exclusions and do not modify production guard RTL before MM-01..MM-04 close.
