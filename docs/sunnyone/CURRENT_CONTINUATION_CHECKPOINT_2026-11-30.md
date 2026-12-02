@@ -376,3 +376,10 @@ The initial 2026-12-02 audit report overstated the counter-reset risk. Cross-fil
 The active Verilator integration also connects `p_clk(clk)` in `rtl/top/otpu_top.sv`; `sim/verilator/tb_top.sv` drives `dump` on that same clock. No independent-clock CDC defect is demonstrated in the current MM test path. The board integration has a separate `p_clk` input and ties `dump` low in inspected slice instances; a future board-level monitor use would need separate treatment.
 
 Revised MM-02 open items: WG>1 grouped port-W request/return coverage; request attribution and measurement-window qualification; monitor self-test/coverage. Counter reset on external reset/chain reset/WAITW timeout is a conditional limitation, not a proven blocker for ordinary malformed-MM rejection. Do not redesign the monitor based solely on the disproven `sq_err`/`to_err` assumption. See the correction appended to `docs/sunnyone/MM02_MONITOR_RESET_WINDOW_AUDIT_2026-12-02.md`.
+
+
+## Continuation update — 2026-12-02 grouped port-W wiring audit
+
+A second read-only audit confirmed that `mxu_pwreq` is granted by `WG > 1 && pw_rdy`, and the monitor counts `mxu_pwreq && pw_rdy` only when WG>1. This is the correct request/grant handshake predicate for the current adapter wiring. The return monitor counts asserted `p_we[WG-1:0]` channel enables in its `p_clk` process; it is a channel-lane count, not a single transaction count. The active Verilator top ties `p_clk` to `clk`, and the testbench drives dump on that clock. The board top has a separate `p_clk` input and inspected board slice instances tie dump low.
+
+The current malformed tests all use WG=1, so they do not exercise either grouped W request/grant or multi-channel return enables. There are also no grouped legal positive controls, back-pressure/deferred-request checks, per-cycle attribution, or state-changing sentinel. Focused future validation is specified in `docs/sunnyone/MM02_GROUPED_PORT_W_HANDSHAKE_AUDIT_2026-12-02.md`. This remains a source audit only: no RTL/test/workflow source changed and no tests ran. MM release remains 0/7; manufacturer handoff remains NOT READY.

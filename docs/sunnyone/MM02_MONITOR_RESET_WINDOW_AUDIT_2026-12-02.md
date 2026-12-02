@@ -65,15 +65,3 @@ Before implementation, agree and document the exact window:
 ## Repository and CI safety
 
 The live branch was verified at `6f71f72c2fb870ea384b65d8b97809b580c19448`; protected main remained `d84db55712aba0d40811d7762cb052f05d55b7e5`; comparison was 1,341 ahead / 0 behind. This report is documentation only. No test was run and no workflow was dispatched. Do not rerun historical RTL groups 3.1/3.2/4 solely for reassurance and do not restart cancelled run `45765362426`. Do not modify production MM guard RTL until MM-01 through MM-04 are satisfied.
-
-
-## Correction — 2026-12-02 sequencer error versus slice reset
-
-A subsequent cross-file audit of `rtl/seq/otpu_seq.sv`, `rtl/top/otpu_top.sv` and `sim/verilator/tb_top.sv` narrows the earlier finding and supersedes its acceptance conclusion:
-
-- `otpu_slice.sv` does define `srst = rst || c_rst || to_err`, and the monitor counters clear while `srst` is asserted.
-- However, the sequencer's ordinary instruction/decode error is `sq_err`, exposed as `error = sq_err || to_err`; it is not itself included in `srst`. The sequencer's invalid-instruction path sets its own `error` and `halted` state. The source comment identifies `to_err` as the WAITW-timeout path. There is therefore no source evidence that an ordinary malformed-MM guard rejection necessarily asserts `to_err` or clears these counters.
-- In the active Verilator test integration, `otpu_top` connects slice `p_clk` directly to `clk`; `tb_top.sv` drives `dump` from that same simulation clock. Thus the current MM-01 Verilator monitor does not have the previously implied independent-clock CDC problem. `clk_f` is a separate optional pumped clock and is not the port-W monitor clock in this top.
-- The board integration accepts a separate `p_clk` and ties the slice `dump` input low in the inspected board instances. Any future board-level use of `+mmguard` would need explicit clock/dump-domain treatment, but that is not evidence of a defect in the current Verilator test path.
-
-**Revised conclusion:** counter clearing on external reset, chain reset or WAITW timeout is a conditional observability limitation, but it is **not a confirmed blocker** for the present malformed-MM pre-dispatch test path. The previous report's statement that a guard rejection is expected to assert `to_err`, and its resulting claim that post-guard zero-side-effect acceptance is invalidated, were too strong and are withdrawn. Keep the existing counter-reset behaviour unchanged pending a test-path-specific requirement. MM-02 remains OPEN for its independently verified gaps: WG>1 grouped port-W request/return coverage, request attribution/measurement-window qualification, and monitor self-test/coverage. No monitor redesign should be made solely on the disproven assumption that sequencer `sq_err` resets the slice.
