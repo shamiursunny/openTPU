@@ -405,3 +405,12 @@ Read `docs/sunnyone/CONTINUATION_ADDENDUM_2026-12-03_MM02_RESET_AUDIT_CORRECTION
 Important correction: the prior 2026-12-02 reset-window report overstated the impact of monitor reset. In the active slice, `srst = rst || c_rst || to_err`, but `error = sq_err || to_err`. The sequencer R-stage malformed-command path sets `sq_err` and `halted`, not `srst`. Therefore a correct MM R-stage guard does not by itself reset/erase monitor counters in the isolated raw-MM + HALT test (no preceding DMA timeout). Do not alter monitor reset logic on this premise. CHAIN `c_rst` and DMA timeout `to_err` window semantics remain separate questions.
 
 MM-02 remains OPEN for WG>1 grouped port-W, back-pressure/deferred-request, mixed-workload attribution limits and sentinel. MM-01 full matrix, authorised MM-03 dispatch and MM-04 exact-SHA baseline remain open. Formal gates remain 0/7. No source tests/workflow changed, no tests run, main untouched, no historical groups 3.1/3.2/4 rerun, manufacturer handoff NOT READY.
+
+
+## Continuation update — 2026-12-03 MM-01 sentinel design
+
+Read `docs/sunnyone/MM01_STATE_CHANGING_SENTINEL_TEST_DESIGN_2026-12-03.md`.
+
+Proposed following-instruction sentinel: reserve one DRAM word containing a distinctive marker, then place `I.ld(marker_dram_offset, marker_tmem_word, 1)` immediately after the malformed raw MM. A correct R-stage reject must leave the TMEM destination unchanged. Include a positive-control test proving the same LD changes the destination to the marker, and keep sentinel addresses outside all MM footprints. This is design only, not yet implemented or run.
+
+Also retain the reset-audit correction in `CONTINUATION_ADDENDUM_2026-12-03_MM02_RESET_AUDIT_CORRECTION.md`: `sq_err` does not itself assert `srst`; do not change monitor reset behavior on the incorrect premise. MM-01/02 remain open; manual dispatch and exact-SHA baseline remain blocked; formal completion 0/7; no main writes or historical RTL group reruns.
