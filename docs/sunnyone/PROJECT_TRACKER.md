@@ -3724,3 +3724,15 @@ See `docs/sunnyone/CONTINUATION_ADDENDUM_2026-12-03_LIVE_MM_GATE_AUDIT.md`.
 - Current MM-01 tests still lack the complete frozen matrix. MM-02 still lacks WG>1 grouped port-W positives/negatives, back-pressure/deferred-request proof, per-cycle attribution and state-changing sentinel.
 - Execution remains blocked in this environment: no repository checkout, GitHub DNS resolution failed for clone, no Verilator, and connected GitHub tools expose no workflow-dispatch operation. No source edits or test execution were made.
 - MM sequence remains **0/7 formally complete**; MM-04/05/06/07 remain blocked. Main untouched; do not rerun groups 3.1/3.2/4 solely for reassurance or cancelled run `45765362426`; zero spend; no PPA retry. Manufacturer handoff **NOT READY**.
+
+
+
+## 177. 2026-12-03 — MM-02 reset-window audit correction
+
+See `docs/sunnyone/CONTINUATION_ADDENDUM_2026-12-03_MM02_RESET_AUDIT_CORRECTION.md`.
+
+- Corrected an overstatement in `MM02_MONITOR_RESET_WINDOW_AUDIT_2026-12-02.md`: `srst = rst || c_rst || to_err`, while `error = sq_err || to_err`. The sequencer R-stage malformed-command branch sets `sq_err/error` and `halted`; it does not, by itself, assert `srst`.
+- Therefore the monitor's reset on `srst` is **not a demonstrated blocker** for the isolated MM + HALT pre-dispatch test, which has no preceding WAITW/DMA timeout. The earlier claim that a correct MM guard necessarily erases its measured counters is retracted.
+- The reset-window question remains relevant for tests including CHAIN `c_rst` or DMA timeout `to_err`, but do not change monitor reset logic without a targeted test.
+- MM-02 remains open for WG>1 grouped port-W, back-pressure/deferred-request validation, attribution limits and sentinel coverage. MM-01 matrix, MM-03 authorised dispatch and MM-04 baseline remain open. Formal gates remain 0/7.
+- Documentation-only correction; no RTL/test/workflow source changed, no tests run, main untouched, no historical regression rerun. Manufacturer handoff NOT READY.
