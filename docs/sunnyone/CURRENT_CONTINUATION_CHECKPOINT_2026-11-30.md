@@ -396,3 +396,12 @@ Read `docs/sunnyone/CONTINUATION_ADDENDUM_2026-12-03_LIVE_MM_GATE_AUDIT.md` firs
 - Environment check: no local repository checkout; GitHub clone failed due DNS resolution; Python 3.13 and pytest are present but Verilator is absent. Connected GitHub tools do not expose workflow dispatch. Do not claim implementation or test completion.
 - MM release remains 0/7. Do not edit production MM guard RTL before MM-01..MM-04 close. Preserve no-main-write, serial CI, no duplicate historical runs, no cancelled run `45765362426`, and no reruns of RTL groups 3.1/3.2/4 solely for reassurance.
 - No RTL/test/workflow source changed and no tests ran in this audit. Manufacturer handoff remains **NOT READY**.
+
+
+## Continuation update — 2026-12-03 MM-02 reset audit correction
+
+Read `docs/sunnyone/CONTINUATION_ADDENDUM_2026-12-03_MM02_RESET_AUDIT_CORRECTION.md` after the live MM gate audit.
+
+Important correction: the prior 2026-12-02 reset-window report overstated the impact of monitor reset. In the active slice, `srst = rst || c_rst || to_err`, but `error = sq_err || to_err`. The sequencer R-stage malformed-command path sets `sq_err` and `halted`, not `srst`. Therefore a correct MM R-stage guard does not by itself reset/erase monitor counters in the isolated raw-MM + HALT test (no preceding DMA timeout). Do not alter monitor reset logic on this premise. CHAIN `c_rst` and DMA timeout `to_err` window semantics remain separate questions.
+
+MM-02 remains OPEN for WG>1 grouped port-W, back-pressure/deferred-request, mixed-workload attribution limits and sentinel. MM-01 full matrix, authorised MM-03 dispatch and MM-04 exact-SHA baseline remain open. Formal gates remain 0/7. No source tests/workflow changed, no tests run, main untouched, no historical groups 3.1/3.2/4 rerun, manufacturer handoff NOT READY.
