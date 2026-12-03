@@ -3711,3 +3711,16 @@ See `docs/sunnyone/CONTINUATION_ADDENDUM_2026-12-01_MM01_BASELINE_AND_MONITOR.md
 - Broad workflow fan-out caused by touching `rtl/top/otpu_slice.sv` and `opentpu/rtlsim.py` is terminal. Preserve runs `46497459473` through the specifically listed fan-out IDs in the addendum; do not rerun them or excluded historical RTL groups.
 - The MM workflow still has a scoped push trigger despite the normative manual-only dispatch contract. Connected GitHub tools expose no dispatch or cancel-run action. Resolve this deviation; do not label the push-triggered run an authorised baseline.
 - MM release sequence remains 0/7 formally complete. No synthesizable MM guard was changed. Main remains untouched; cancelled run `45765362426` remains excluded; no spend or PPA retry. Manufacturer handoff remains **NOT READY**.
+
+
+
+## 176. 2026-12-03 — live MM gate and execution-access audit
+
+See `docs/sunnyone/CONTINUATION_ADDENDUM_2026-12-03_LIVE_MM_GATE_AUDIT.md`.
+
+- Live feature HEAD at audit: `c2e7197300936af843d3f9e6053f0467a317d894`; protected/off-limits main remains `d84db55712aba0d40811d7762cb052f05d55b7e5`; compare is **1,344 ahead / 0 behind**.
+- Branch Actions: 962 total historical runs; explicit status filters returned 0 queued, 0 in progress, 0 waiting and 0 requested. Latest MM-01 run remains `46497527319`, failure at exact SHA `77e95ba5aae836e8f73a99bd3d62788ff2a75a21` (1 passed, 5 failed). No rerun was started.
+- Current MM-01 workflow source is manual-only with exact-SHA input/assertion. The old push-triggered failure run does not satisfy the manual-only authorised MM-04 baseline.
+- Current MM-01 tests still lack the complete frozen matrix. MM-02 still lacks WG>1 grouped port-W positives/negatives, back-pressure/deferred-request proof, per-cycle attribution and state-changing sentinel.
+- Execution remains blocked in this environment: no repository checkout, GitHub DNS resolution failed for clone, no Verilator, and connected GitHub tools expose no workflow-dispatch operation. No source edits or test execution were made.
+- MM sequence remains **0/7 formally complete**; MM-04/05/06/07 remain blocked. Main untouched; do not rerun groups 3.1/3.2/4 solely for reassurance or cancelled run `45765362426`; zero spend; no PPA retry. Manufacturer handoff **NOT READY**.
