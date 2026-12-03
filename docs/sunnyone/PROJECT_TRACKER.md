@@ -3736,3 +3736,14 @@ See `docs/sunnyone/CONTINUATION_ADDENDUM_2026-12-03_MM02_RESET_AUDIT_CORRECTION.
 - The reset-window question remains relevant for tests including CHAIN `c_rst` or DMA timeout `to_err`, but do not change monitor reset logic without a targeted test.
 - MM-02 remains open for WG>1 grouped port-W, back-pressure/deferred-request validation, attribution limits and sentinel coverage. MM-01 matrix, MM-03 authorised dispatch and MM-04 baseline remain open. Formal gates remain 0/7.
 - Documentation-only correction; no RTL/test/workflow source changed, no tests run, main untouched, no historical regression rerun. Manufacturer handoff NOT READY.
+
+
+
+## 178. 2026-12-03 — MM-01 state-changing sentinel design
+
+See `docs/sunnyone/MM01_STATE_CHANGING_SENTINEL_TEST_DESIGN_2026-12-03.md`.
+
+- Identified a deterministic sentinel candidate using existing `I.ld(dram, tmem, nwords)`: place a distinctive nonzero marker in a reserved DRAM word, load it to a reserved TMEM word immediately after malformed MM, then assert it remains zero when the R-stage guard halts.
+- Require a separate positive-control test proving the same LD changes the TMEM word to the marker; otherwise the negative assertion could pass vacuously.
+- This supplements, rather than replaces, MMGUARD/MMGUARDW side-effect observations and the instruction-retirement check.
+- Design only; no test/RTL/workflow source changed and no tests ran. MM-01 remains OPEN; formal gates remain 0/7; main untouched; manufacturer handoff NOT READY.
