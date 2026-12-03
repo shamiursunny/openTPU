@@ -383,3 +383,16 @@ Revised MM-02 open items: WG>1 grouped port-W request/return coverage; request a
 A second read-only audit confirmed that `mxu_pwreq` is granted by `WG > 1 && pw_rdy`, and the monitor counts `mxu_pwreq && pw_rdy` only when WG>1. This is the correct request/grant handshake predicate for the current adapter wiring. The return monitor counts asserted `p_we[WG-1:0]` channel enables in its `p_clk` process; it is a channel-lane count, not a single transaction count. The active Verilator top ties `p_clk` to `clk`, and the testbench drives dump on that clock. The board top has a separate `p_clk` input and inspected board slice instances tie dump low.
 
 The current malformed tests all use WG=1, so they do not exercise either grouped W request/grant or multi-channel return enables. There are also no grouped legal positive controls, back-pressure/deferred-request checks, per-cycle attribution, or state-changing sentinel. Focused future validation is specified in `docs/sunnyone/MM02_GROUPED_PORT_W_HANDSHAKE_AUDIT_2026-12-02.md`. This remains a source audit only: no RTL/test/workflow source changed and no tests ran. MM release remains 0/7; manufacturer handoff remains NOT READY.
+
+
+
+## Continuation update — 2026-12-03 live MM gate audit
+
+Read `docs/sunnyone/CONTINUATION_ADDENDUM_2026-12-03_LIVE_MM_GATE_AUDIT.md` first on the next resume, then this checkpoint's earlier MM implementation and 2026-12-02 audit history.
+
+- Live feature HEAD at start of this audit: `c2e7197300936af843d3f9e6053f0467a317d894`; main remains `d84db55712aba0d40811d7762cb052f05d55b7e5`, off-limits; compare 1,344 ahead / 0 behind.
+- Actions filters: 0 queued, 0 in progress, 0 waiting, 0 requested. Latest MM-01 run `46497527319` remains failed (1 passed, 5 failed) at exact source `77e95ba5aae836e8f73a99bd3d62788ff2a75a21`.
+- Current MM-01 workflow is manual-only and requires exact `expected_sha`; no authorised dispatch has occurred. Current malformed tests remain WG=1; WG>1 grouped port-W coverage, back-pressure/deferred-request checks, per-cycle attribution and state-changing sentinel remain open.
+- Environment check: no local repository checkout; GitHub clone failed due DNS resolution; Python 3.13 and pytest are present but Verilator is absent. Connected GitHub tools do not expose workflow dispatch. Do not claim implementation or test completion.
+- MM release remains 0/7. Do not edit production MM guard RTL before MM-01..MM-04 close. Preserve no-main-write, serial CI, no duplicate historical runs, no cancelled run `45765362426`, and no reruns of RTL groups 3.1/3.2/4 solely for reassurance.
+- No RTL/test/workflow source changed and no tests ran in this audit. Manufacturer handoff remains **NOT READY**.
